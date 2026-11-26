@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8"><meta name="MSRAI_Label_dbd012e0-e600-4c3e-83b7-7d3141c15efc_AI_Disclosure" content="Made with AI">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Roing Reunion Road Trip · Analytical Map · Dec 16–27, 2026</title>
+<style>
+:root{--bg:#f3f5f8;--panel:#fff;--ink:#1b2430;--muted:#5d6b7c;--line:#dde3ea;--land:#e9eef2;--india:#fbf7ee;--border:#b8c2cc;--sea:#d7e7f3;--accent:#0b7285;--chip:#eef3f8;
+--exp:#7048e8;--nh4:#1971c2;--nh2:#e8590c;--zone:#c92a2a;--hill:#2b8a3e;--pick:#d6336c;--night:#0b7285;--warnc:#f08c00}
+@media (prefers-color-scheme: dark){:root{--bg:#11151b;--panel:#1a2129;--ink:#e6edf3;--muted:#9aa8b6;--line:#2c3642;--land:#232b35;--india:#2a2f27;--border:#46515e;--sea:#152230;--accent:#3bc9db;--chip:#232c37;
+--exp:#9775fa;--nh4:#4dabf7;--nh2:#ff922b;--zone:#ff6b6b;--hill:#69db7c;--pick:#f06595;--night:#3bc9db;--warnc:#ffc078}}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--ink);font-size:13px}
+header{padding-block:16px 8px;padding-inline:20px}
+h1{margin:0;font-size:21px}
+.sub{color:var(--muted);font-size:13px;margin-block-start:4px}
+.kpis{display:flex;flex-wrap:wrap;gap:8px;padding-inline:20px;padding-block-end:10px}
+.kpi{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding-block:7px;padding-inline:12px;min-inline-size:128px}
+.kpi b{display:block;font-size:17px}.kpi span{font-size:11.5px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:250px minmax(0,1fr) 370px;gap:12px;padding-inline:20px;padding-block-end:12px}
+@media (max-width:1250px){.grid{grid-template-columns:240px minmax(0,1fr)}.right{grid-column:1/-1}}
+@media (max-width:800px){.grid{grid-template-columns:1fr}}
+.row{display:grid;gap:12px;padding-inline:20px;padding-block-end:12px}
+.r2{grid-template-columns:1fr 1fr}
+@media (max-width:1000px){.r2{grid-template-columns:1fr}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden;position:relative}
+.ctl{padding:12px;max-block-size:980px;overflow:auto}
+.ctl h4{margin-block:12px 6px;font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+.ctl h4:first-child{margin-block-start:0}
+select{font:inherit;inline-size:100%;padding:5px;border-radius:7px;border:1px solid var(--line);background:var(--chip);color:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:4px}
+.chip{font-size:11.5px;border:1px solid var(--line);background:var(--chip);color:var(--ink);border-radius:14px;padding-block:3px;padding-inline:8px;cursor:pointer;user-select:none}
+.chip.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.chk{display:flex;align-items:center;gap:6px;margin-block:3px;cursor:pointer}
+.sl{display:grid;grid-template-columns:1fr auto;gap:2px 8px;align-items:center;margin-block:5px}
+.sl input{grid-column:1/-1;inline-size:100%}
+.sl b{font-size:12px}
+.mini{font-size:11px;color:var(--muted);line-height:1.45}
+button{font:inherit;font-size:12.5px;border:1px solid var(--line);background:var(--chip);color:var(--ink);border-radius:8px;padding-block:4px;padding-inline:9px;cursor:pointer}
+button:hover{border-color:var(--accent)}button.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.mapbar{display:flex;flex-wrap:wrap;gap:6px;padding:8px;border-block-end:1px solid var(--line);align-items:center}
+#status{font-size:11.5px;color:var(--muted);margin-inline-start:auto}
+#map{inline-size:100%;block-size:600px;display:block;background:var(--sea);cursor:grab}
+.clock{display:grid;grid-template-columns:auto auto 1fr auto;gap:8px;align-items:center;padding:8px 10px;border-block-start:1px solid var(--line)}
+.clock input{inline-size:100%}
+#readout{padding:8px 12px;border-block-start:1px solid var(--line);font-size:12.5px;line-height:1.55;min-block-size:46px}
+.legend{display:flex;flex-wrap:wrap;gap:10px;padding:8px 12px;font-size:11.5px;color:var(--muted);border-block-start:1px solid var(--line)}
+.sw{display:inline-block;inline-size:20px;block-size:0;border-block-start:5px solid;vertical-align:middle;margin-inline-end:5px}
+.gr{display:inline-block;inline-size:90px;block-size:8px;border-radius:4px;vertical-align:middle;margin-inline:5px}
+.tabs{display:flex;border-block-end:1px solid var(--line)}
+.tabs button{border:0;border-radius:0;background:transparent;flex:1;padding-block:9px;border-block-end:3px solid transparent}
+.tabs button.on{color:var(--accent);background:transparent;border-block-end-color:var(--accent);font-weight:600}
+.pane{display:none;max-block-size:930px;overflow:auto}.pane.on{display:block}
+.day{border-block-end:1px solid var(--line);padding:10px 12px;cursor:pointer}
+.day:hover{background:var(--chip)}.day.sel{background:var(--chip);box-shadow:inset 4px 0 0 var(--accent)}
+.dh{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.tag{font-size:10.5px;border-radius:20px;padding-block:2px;padding-inline:8px;color:#fff;white-space:nowrap}
+.t-out{background:#1971c2}.t-ret{background:#e8590c}.t-stay{background:#868e96}
+.leg{font-weight:600;margin-block-start:5px}
+.meta{font-size:11.5px;color:var(--muted);margin-block-start:4px;line-height:1.5}
+.tl{display:flex;flex-wrap:wrap;gap:3px;margin-block:5px;font-size:11.5px}
+.tl span{background:var(--chip);border:1px solid var(--line);border-radius:6px;padding-block:1px;padding-inline:5px}
+.tl i{font-style:normal;color:var(--muted)}
+.bar{display:flex;block-size:7px;border-radius:4px;overflow:hidden;margin-block:5px}
+.cau{color:var(--zone);font-size:11.5px;margin-block-start:3px}
+.notes{padding:12px 16px;line-height:1.55}
+.notes h3{margin-block:0 8px;font-size:14px}
+table{border-collapse:collapse;inline-size:100%;font-size:12px}
+th,td{border-block-end:1px solid var(--line);padding:5px 7px;text-align:start;vertical-align:top}
+th{background:var(--chip);font-weight:600;position:sticky;top:0}
+td.n{text-align:end;white-space:nowrap;font-variant-numeric:tabular-nums}
+.rt{display:inline-block;inline-size:10px;block-size:10px;border-radius:2px;margin-inline-end:5px;vertical-align:middle}
+#tip{position:fixed;pointer-events:none;background:var(--panel);color:var(--ink);border:1px solid var(--border);border-radius:8px;padding:7px 9px;font-size:12px;line-height:1.45;box-shadow:0 4px 14px rgba(0,0,0,.18);max-inline-size:290px;display:none;z-index:9}
+.lbl{paint-order:stroke;stroke:var(--panel);stroke-linejoin:round;fill:var(--ink);font-weight:600;pointer-events:none}
+.flbl{font-weight:400;fill:var(--muted)}
+.ctry{fill:var(--muted);font-style:italic;font-weight:400}
+.vlbl{font-weight:700}
+.ax text{fill:var(--muted);font-size:10.5px}.ax path,.ax line{stroke:var(--border)}
+.pill{display:inline-block;border-radius:10px;padding-block:1px;padding-inline:7px;font-size:11px;color:#111;font-weight:600}
+footer{padding-inline:20px;padding-block-end:22px;font-size:11.5px;color:var(--muted);line-height:1.5}
+.st-h{padding:12px}
+.st-h h3{margin:0 0 4px;font-size:15px}
+.kv{display:grid;grid-template-columns:1fr auto;gap:3px 10px;margin-block:8px}
+.kv span{color:var(--muted)}
+</style>
+</head>
+<body>
+<header>
+<h1>Hyderabad → Roing JNV Reunion · Analytical Route Map</h1>
+<div class="sub">Front-loaded plan · leave Wed Dec 16, 10 PM · Anil (Nagpur), Manish (Prayagraj), Raju (Siliguri) · hotel night in Guwahati · Roing Sat Dec 19 evening · home Sun Dec 27 · Layers for road type, speed, darkness, fog risk and temperature, worked out for the hour you pass each place · Filter by driving leg, road type and direction · Fog model you can adjust</div>
+</header>
+<div class="kpis">
+ <div class="kpi"><b>~3,008 km</b><span>one way</span></div>
+ <div class="kpi"><b>~6,166 km</b><span>round trip incl. local</span></div>
+ <div class="kpi"><b>~474 L · ₹45,100</b><span>diesel at 13 km/L, ₹95/L</span></div>
+ <div class="kpi"><b id="kDark">–</b><span>hours driving in the dark</span></div>
+ <div class="kpi"><b id="kFog">–</b><span>hours in high fog-risk conditions</span></div>
+ <div class="kpi"><b id="kCold">–</b><span>coldest temperature expected on the road</span></div>
+ <div class="kpi"><b id="kFc">–</b><span>live forecast</span></div>
+</div>
+
+<div class="grid">
+ <div class="card ctl" id="ctl">
+  <h4>Colour route by</h4>
+  <select id="cMode">
+   <option value="type">Road type</option>
+   <option value="speed">Planning speed (km/h)</option>
+   <option value="day">Driving leg</option>
+   <option value="dark">Daylight vs dark when you pass</option>
+   <option value="fog" selected>Fog risk when you pass</option>
+   <option value="temp">Expected temperature when you pass</option>
+  </select>
+  <h4>Direction</h4>
+  <select id="cDir"><option value="all">Outbound + return</option><option value="out">Outbound only</option><option value="ret">Return only</option></select>
+  <h4>Driving legs <span class="mini">(<a href="#" id="dAll">all</a> · <a href="#" id="dNone">none</a>)</span></h4>
+  <div class="chips" id="cDays"></div>
+  <h4>Road types</h4>
+  <div class="chips" id="cTypes"></div>
+  <h4>Risk filter</h4>
+  <select id="cRisk"><option value="0">Show all stretches</option><option value="1">Only moderate+ fog risk</option><option value="2">Only high+ fog risk</option><option value="9">Only stretches driven in the dark</option></select>
+  <label class="chk"><input type="checkbox" id="cHide"> Hide filtered stretches (instead of fading them)</label>
+  <h4>Layers</h4>
+  <div id="cLayers"></div>
+  <h4>Station values</h4>
+  <select id="cMetric">
+   <option value="fogn">Fog-favourable nights (%)</option>
+   <option value="tmin" selected>Late-Dec night low (avg °C)</option>
+   <option value="tmax">Late-Dec day high (avg °C)</option>
+   <option value="rain">Rain days (%)</option>
+   <option value="fc">Live forecast (when available)</option>
+  </select>
+  <h4>Fog model</h4>
+  <div class="sl"><span>Relative humidity ≥</span><b id="vRh">93%</b><input type="range" id="sRh" min="85" max="100" step="1" value="93"></div>
+  <div class="sl"><span>Wind slower than</span><b id="vW">8 km/h</b><input type="range" id="sW" min="3" max="15" step="1" value="8"></div>
+  <div class="sl"><span>A night counts as foggy at ≥</span><b id="vN">3 hrs</b><input type="range" id="sN" min="1" max="8" step="1" value="3"></div>
+  <p class="mini">An hour counts as fog-favourable when the air is near-saturated and nearly calm, which is how dense fog forms on the plains. ERA5 reanalysis tends to under-read humidity at night, so lower the humidity threshold for a more cautious view.</p>
+  <p class="mini" id="dataStatus">Weather data: loading…</p>
+ </div>
+
+ <div class="card">
+  <div class="mapbar">
+   <button id="bAll" type="button">Whole trip</button>
+   <button id="bUp" type="button">MP–UP–Bihar</button>
+   <button id="bNe" type="button">Assam–Arunachal</button>
+   <button id="bCar" type="button">Follow car</button>
+   <span id="status">Loading map…</span>
+  </div>
+  <svg id="map" role="img" aria-label="Interactive route map with weather and fog layers"></svg>
+  <div class="clock">
+   <button id="bPlay" type="button">▶ Play</button>
+   <select id="sSpeed" aria-label="Playback speed"><option value="1">1 hr/s</option><option value="3" selected>3 hr/s</option><option value="8">8 hr/s</option></select>
+   <input type="range" id="sClock" min="0" max="100" step="0.05" value="0" aria-label="Trip clock">
+   <span id="clockLbl" class="mini"></span>
+  </div>
+  <div id="readout">Drag the trip clock or press Play to drive the route. The car shows where you'd be, whether it's dark, the fog risk and the expected temperature at that moment.</div>
+  <div class="legend" id="legend"></div>
+ </div>
+
+ <div class="card right">
+  <div class="tabs"><button class="on" data-p="pDays" type="button">Leg plan</button><button data-p="pStation" type="button">Station</button><button data-p="pAbout" type="button">Data</button></div>
+  <div class="pane on" id="pDays"></div>
+  <div class="pane" id="pStation"><div class="st-h mini">Click a weather station (round marker with a value) on the map or a bar in the station chart.</div></div>
+  <div class="pane notes" id="pAbout">
+   <h3>Where the weather layers come from</h3>
+   <ul>
+    <li><b>Climate baseline:</b> Hourly temperature, humidity, wind and rain for Dec 14–31 of 2020–2025 at 19 points on the route. Your browser downloads it live from the Open-Meteo historical (ERA5 reanalysis) service and turns it into hour-of-day averages and fog odds.</li>
+    <li><b>Live forecast:</b> Forecasts reach 16 days ahead, so the first trip days come into range around Dec 1. From then on, this map switches to forecast temperature and visibility for those days automatically. Below 1 km visibility counts as fog.</li>
+    <li><b>Fog-belt zones:</b> Indicative outlines drawn from published fog climatology. IMD research finds fog over the Indo-Gangetic plains on <b>7–10 days in December</b> on average, and satellite studies show the highest frequency in the Terai along the India–Nepal border. Assam's Brahmaputra valley also gets river and radiation fog.</li>
+    <li><b>Offline fallback:</b> If the weather download fails, the fog layer uses these zone levels at night only and the temperature layer is left blank, not guessed.</li>
+    <li><b>Timing:</b> When you pass each point comes from the leg plan: start time, planning speed by road type, breaks spread evenly, the pickup/drop stops shown in each leg, and 10–15% slower driving between 10 PM and 6 AM.</li>
+    <li><b>Darkness:</b> Sunrise and sunset are calculated for each point's latitude, longitude and date.</li>
+   </ul>
+   <p class="mini">Treat this as a planning aid, not a forecast. Check the IMD fog bulletin and a live map each morning.</p>
+  </div>
+ </div>
+</div>
+
+<div class="row"><div class="card notes">
+ <h3>Trip profile: temperature, fog risk and darkness along the drive <span class="mini">(x-axis = hours on the road; click to jump the trip clock)</span></h3>
+ <svg id="prof" style="inline-size:100%;block-size:250px;display:block"></svg>
+</div></div>
+
+<div class="row r2">
+ <div class="card notes"><h3>Leg-by-leg risk analytics <span class="mini">(updates with the fog model and filters)</span></h3><div style="overflow:auto"><table id="tAn"></table></div></div>
+ <div class="card notes"><h3>Weather stations along the route <span class="mini">(bars = fog-favourable nights · dots = night low)</span></h3><svg id="stc" style="inline-size:100%;block-size:300px;display:block"></svg></div>
+</div>
+
+<div class="row r2">
+ <div class="card notes"><h3>Speed by road type</h3><table id="tTypes"></table></div>
+ <div class="card notes"><h3>Road sections</h3><div style="max-block-size:360px;overflow:auto"><table id="tSec"></table></div></div>
+</div>
+
+<footer>Distances come from public route planners (±10%). Times use planning speeds and breaks, and fog, roadworks or delays can add 1–3 hrs to a day. The weather layers are statistics from past Decembers, plus the forecast once in range; they are not a prediction for a given night. Navigate with a live map on the day and check the IMD fog bulletin each morning.</footer>
+<div id="tip"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/d3@7.8.5/dist/d3.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js"></script>
+<script>
+(function(){
+const D={"P": {"hyd": [78.487, 17.385, "Hyderabad"], "kmr": [78.34, 18.32, "Kamareddy"], "nml": [78.34, 19.1, "Nirmal"], "adb": [78.53, 19.67, "Adilabad"], "pkw": [78.53, 20.02], "ngp": [79.088, 21.146, "Nagpur"], "seo": [79.54, 22.08, "Seoni"], "lkd": [79.6, 22.6, "Lakhnadon"], "nsp": [79.19, 22.95], "deo": [79.02, 23.39], "sgr": [78.74, 23.84, "Sagar"], "ltp": [78.41, 24.69, "Lalitpur"], "jhs": [78.57, 25.45, "Jhansi"], "ori": [79.45, 25.99, "Orai"], "klp": [79.74, 26.12], "knp": [80.33, 26.45, "Kanpur"], "uno": [80.49, 26.55], "lko": [80.95, 26.85, "Lucknow"], "chs": [81.05, 26.78], "sul": [82.07, 26.26, "Sultanpur"], "azm": [83.18, 26.07, "Azamgarh"], "gzp": [83.58, 25.58, "Ghazipur"], "bal": [84.15, 25.76], "chp": [84.73, 25.78, "Chhapra"], "muz": [85.39, 26.12, "Muzaffarpur"], "dbg": [85.9, 26.15, "Darbhanga"], "jjp": [86.28, 26.27], "kosi": [86.75, 26.35, "Kosi bridge"], "fbg": [87.26, 26.3], "arr": [87.47, 26.15], "pur": [87.47, 25.78, "Purnia"], "dlk": [87.99, 25.87], "kis": [87.95, 26.1, "Kishanganj"], "isl": [88.19, 26.27], "bgd": [88.32, 26.7], "sil": [88.395, 26.727, "Siliguri"], "dhp": [89.0, 26.59], "flk": [89.2, 26.52], "srp": [89.85, 26.45], "kok": [90.27, 26.4], "bng": [90.56, 26.48, "Bongaigaon"], "nlb": [91.43, 26.44], "ghy": [91.75, 26.13, "Guwahati"], "jrb": [91.88, 26.11, "Jorabat (Guwahati bypass)"], "ngn": [92.68, 26.35, "Nagaon"], "jkb": [93.04, 26.6, "Jakhalabandha"], "koh": [93.38, 26.58, "Kaziranga"], "bok": [93.6, 26.64, "Bokakhat"], "jrt": [94.2, 26.75, "Jorhat"], "svs": [94.64, 26.98, "Sivasagar"], "dib": [94.91, 27.47, "Dibrugarh"], "tin": [95.36, 27.49, "Tinsukia"], "dho": [95.47, 27.64], "sad": [95.62, 27.8], "ilp": [95.74, 27.98], "roi": [95.843, 28.143, "Roing"], "may": [95.9, 28.27, "Mayodia Pass"], "jbp": [79.94, 23.18, "Jabalpur"], "ktn": [80.39, 23.83, "Katni"], "mhr": [80.76, 24.27, "Maihar"], "rew": [81.3, 24.53, "Rewa"], "chk": [81.58, 24.98], "pry": [81.85, 25.44, "Prayagraj"], "hnd": [82.19, 25.37], "vns": [82.97, 25.32, "Varanasi"]}, "T": {"exp": {"label": "Access-controlled expressway", "limit": "120 km/h normally; UP winter rule (to 15 Feb 2027): 80 km/h 8 AM–8 PM, 60 km/h 8 PM–8 AM", "avg": "~70 km/h"}, "nh4": {"label": "4/6-lane divided national highway", "limit": "Up to 100 km/h for cars unless posted lower; 40–60 km/h at town bypasses, toll plazas and service-road sections", "avg": "60–70 km/h"}, "nh2": {"label": "2-lane highway / state road through towns", "limit": "Posted 60–80 km/h; 30–50 km/h in towns and markets", "avg": "40–45 km/h"}, "zone": {"label": "Wildlife zone (speed-camera enforced)", "limit": "40 km/h in Kaziranga animal corridors, camera-enforced", "avg": "~38 km/h"}, "hill": {"label": "Mountain road (daylight only)", "limit": "No meaningful limit; road-dictated 20–30 km/h", "avg": "20–25 km/h"}}, "S": [{"id": "s1", "name": "Hyderabad → Nagpur (NH44)", "pts": ["hyd", "kmr", "nml", "adb", "pkw", "ngp"], "km": 500, "type": "nh4", "avg": 70, "note": "Smooth 4/6-lane. Telangana–Maharashtra border after Adilabad. Use Nagpur outer ring road to skip the city."}, {"id": "s14a", "name": "Nagpur → Seoni → Lakhnadon → Jabalpur (NH44 / NH34)", "pts": ["ngp", "seo", "lkd", "jbp"], "km": 285, "type": "nh4", "avg": 65, "note": "4-lane through the Pench tiger corridor near Seoni (animal underpasses, no stopping). Fuel at Seoni. Take the Jabalpur ring road. (km approx.)"}, {"id": "s14b", "name": "Jabalpur → Katni → Maihar → Rewa → Prayagraj (NH30)", "pts": ["jbp", "ktn", "mhr", "rew", "chk", "pry"], "km": 350, "type": "nh4", "avg": 58, "note": "Mostly 4-lane via Katni bypass, Maihar, Rewa and the Sohagi ghat into UP. Trucks around Katni and Satna. Nagpur → Prayagraj is ~629–640 km in route planners."}, {"id": "s15", "name": "Prayagraj → Varanasi → Ghazipur (NH19 / NH31)", "pts": ["pry", "hnd", "vns", "gzp"], "km": 200, "type": "nh4", "avg": 58, "note": "6-lane NH19 to Varanasi, then 4-lane to Ghazipur. Use the Varanasi ring road, not the city. ~200 km in route planners."}, {"id": "s6", "name": "Ghazipur → Ballia → Chhapra → Muzaffarpur", "pts": ["gzp", "bal", "chp", "muz"], "km": 200, "type": "nh2", "avg": 42, "note": "Slowest plains stretch: 2-lane, villages, tractors, markets. Google may route via Buxar–Patna–Hajipur instead — follow live traffic on the day. (km approx.)"}, {"id": "s7", "name": "Muzaffarpur → Darbhanga → Purnia → Kishanganj → Siliguri (NH27 East–West Corridor)", "pts": ["muz", "dbg", "jjp", "kosi", "fbg", "arr", "pur", "dlk", "kis", "isl", "bgd", "sil"], "km": 468, "type": "nh4", "avg": 62, "note": "4-lane via Darbhanga bypass, Kosi bridge, Forbesganj, Araria, Purnia, Dalkhola, Kishanganj, Islampur, Bagdogra. Heavy trucks; dense fog in Dec nights/mornings."}, {"id": "s8a", "name": "Siliguri → Dhupguri → Kokrajhar → Bongaigaon (NH27)", "pts": ["sil", "dhp", "flk", "srp", "kok", "bng"], "km": 260, "type": "nh4", "avg": 62, "note": "4-lane through the Dooars into lower Assam. Cattle and cyclists near villages, especially after dark. (km approx.)"}, {"id": "s8b", "name": "Bongaigaon → Nalbari → Guwahati bypass (NH27)", "pts": ["bng", "nlb", "ghy", "jrb"], "km": 180, "type": "nh4", "avg": 62, "note": "4-lane; take the Jalukbari–Jorabat bypass, not the city. (km approx.)"}, {"id": "s9", "name": "Guwahati (Jorabat) → Nagaon (NH27)", "pts": ["jrb", "ngn", "jkb"], "km": 120, "type": "nh4", "avg": 62, "note": "4-lane; Nagaon bypass."}, {"id": "s10", "name": "Kaziranga corridor (NH715)", "pts": ["jkb", "koh", "bok"], "km": 60, "type": "zone", "avg": 38, "note": "Animal corridors along Kaziranga National Park: 40 km/h limit with speed cameras; no stopping or honking. Rhinos/elephants can cross."}, {"id": "s11", "name": "Bokakhat → Jorhat → Sivasagar → Dibrugarh → Tinsukia", "pts": ["bok", "jrt", "svs", "dib", "tin"], "km": 300, "type": "nh2", "avg": 48, "note": "Mix of 2-lane and 4-lane under widening; tea-garden traffic and towns. Last big fuel/ATM stops: Dibrugarh/Tinsukia."}, {"id": "s12", "name": "Tinsukia → Dhola–Sadiya (Bhupen Hazarika) bridge → Roing", "pts": ["tin", "dho", "sad", "ilp", "roi"], "km": 85, "type": "nh2", "avg": 42, "note": "Crosses the 9.15 km Bhupen Hazarika Setu over the Lohit. ILP checked at the Arunachal entry gate before Roing."}, {"id": "s13", "name": "Roing → Mayodia Pass (optional day trip)", "pts": ["roi", "may"], "km": 56, "type": "hill", "avg": 22, "note": "Optional. 2,655 m pass; snow/ice possible in December. Daylight only; back in Roing before ~4 PM."}], "days": [{"d": 1, "dir": "out", "tag": "Night · solo", "title": "Hyderabad → Nagpur (pick up Anil)", "segs": ["s1"], "abs0": 22.0, "breaks": 0.5, "halts": {"ngp": 0.75}, "haltTxt": {"ngp": "Anil joins + breakfast, 45 min"}, "drivers": "You alone — sleep 4–5 hrs after office (≈5–9:30 PM) before leaving", "stay": "No hotel — rolling relay from here to Guwahati", "stops": "Kamareddy (tea) · Nirmal/Adilabad (fuel, coffee) · Nagpur ORR / Wardha Rd (Anil joins)", "caution": "Only solo stint, and it's at night: 2 stops minimum, 15-min nap if drowsy. Anil should reach Nagpur by overnight train/bus or the first flight from Pune.", "km": 500, "slow": 0.802, "driveH": "7h 54m", "breakTxt": "1h 15m", "totalH": "9h 12m", "depart": "Wed 10:00 PM", "arrive": "Thu 7:12 AM", "timeline": [["Hyderabad", "Wed 10:00 PM"], ["Nagpur", "Thu 6:27 AM (Anil joins + breakfast, 45 min)"]], "end": 31.195357142857112, "date": "Wed, Dec 16", "start": 22.0}, {"d": 2, "dir": "out", "tag": "Day · 2 drivers", "title": "Nagpur → Jabalpur → Rewa → Prayagraj (pick up Manish)", "segs": ["s14a", "s14b"], "breaks": 1.25, "halts": {"pry": 1.0}, "haltTxt": {"pry": "Manish joins + early dinner, 1 hr"}, "drivers": "Anil drives first; you sleep in the car. Swap every 2–3 hrs", "stay": "No hotel — keep rolling", "stops": "Seoni (tea, fuel) · Jabalpur bypass (lunch) · Katni · Maihar · Rewa (tea) · Prayagraj (Manish)", "caution": "Pench tiger corridor near Seoni — no stopping. Trucks around Katni/Satna. Sunset ~5:30 PM; the last 1–2 hrs into Prayagraj are dark.", "abs0": 31.195357142857112, "km": 635, "slow": 0.0, "driveH": "10h 25m", "breakTxt": "2h 15m", "totalH": "12h 40m", "depart": "Thu 7:12 AM", "arrive": "Thu 7:52 PM", "timeline": [["Nagpur", "Thu 7:12 AM"], ["Jabalpur", "Thu 12:06 PM"], ["Prayagraj", "Thu 6:52 PM (Manish joins + early dinner, 1 hr)"]], "end": 43.864455286092856, "date": "Thu, Dec 17", "start": 31.195357142857112}, {"d": 3, "dir": "out", "tag": "Night · 3 drivers", "title": "Prayagraj → Varanasi → Ghazipur → Chhapra → Muzaffarpur", "segs": ["s15", "s6"], "breaks": 0.5, "drivers": "3 drivers: 2-hr shifts; the two off-shift sleep", "stay": "No hotel — plan-B rooms: Varanasi ring road, Ghazipur, Chhapra", "stops": "Varanasi ring road (tea) · Ghazipur (fuel) · Chhapra (tea) · Muzaffarpur bypass", "caution": "Highest fog-risk stretch of the trip: 2-lane, villages, unlit, dense fog likely after midnight. If visibility drops below ~50 m, pull into a dhaba or a Chhapra hotel and wait — the plan has ~18 hrs of slack.", "abs0": 43.864455286092856, "km": 400, "slow": 1.056, "driveH": "9h 12m", "breakTxt": "0h 30m", "totalH": "9h 46m", "depart": "Thu 7:52 PM", "arrive": "Fri 5:38 AM", "timeline": [["Prayagraj", "Thu 7:52 PM"], ["Ghazipur", "Thu 11:41 PM"], ["Muzaffarpur", "Fri 5:38 AM"]], "end": 53.630974166449114, "date": "Thu, Dec 17", "start": 43.864455286092856}, {"d": 4, "dir": "out", "tag": "Day + evening · 4 drivers", "title": "Muzaffarpur → Purnia → Siliguri (pick up Raju) → Bongaigaon → Guwahati", "segs": ["s7", "s8a", "s8b"], "breaks": 1.5, "halts": {"sil": 1.0}, "haltTxt": {"sil": "Raju joins + late lunch, 1 hr"}, "drivers": "3 drivers → 4 from Siliguri", "stay": "GUWAHATI — proper hotel night (Jorabat/Khanapara side, on the way out). Target 7–8 hrs' sleep.", "stops": "Darbhanga bypass (breakfast) · Kosi bridge · Purnia (fuel) · Kishanganj · Siliguri (Raju) · Dhupguri · Bongaigaon (tea) · Nalbari", "caution": "Morning fog on NH27 in Bihar until ~9–10 AM. After Siliguri it's dark from ~4:45 PM, but on good 4-lane — watch cattle and cyclists.", "abs0": 53.630974166449114, "km": 908, "slow": 0.125, "driveH": "14h 45m", "breakTxt": "2h 30m", "totalH": "17h 16m", "depart": "Fri 5:38 AM", "arrive": "Fri 10:54 PM", "timeline": [["Muzaffarpur", "Fri 5:38 AM"], ["Siliguri", "Fri 1:59 PM (Raju joins + late lunch, 1 hr)"], ["Bongaigaon", "Fri 7:37 PM"], ["Jorabat (Guwahati bypass)", "Fri 10:54 PM"]], "end": 70.90085939610752, "date": "Fri, Dec 18", "start": 53.630974166449114}, {"d": 5, "dir": "out", "tag": "Fresh day · 4 drivers", "title": "Guwahati → Nagaon → Kaziranga → Jorhat → Tinsukia → Roing", "segs": ["s9", "s10", "s11", "s12"], "abs0": 78.5, "breaks": 1.5, "drivers": "4 drivers, swap every 2.5–3 hrs", "stay": "Roing — Sat Dec 19 to Wed Dec 23 (5 nights). Sun Dec 20 is a free/rest day before the reunion.", "stops": "Nagaon (breakfast) · Kaziranga (no stopping in corridors) · Jorhat (lunch) · Sivasagar · Dibrugarh/Tinsukia (fuel, ATM) · Bhupen Hazarika bridge · ILP gate", "caution": "Kaziranga in daylight. Sunset ~4:20 PM, so Tinsukia → Roing is after dark (cattle, fog near the rivers). Prefer to arrive by daylight? Stop the night at Tinsukia/Dibrugarh and reach Roing ~9:30 AM Sunday.", "km": 565, "slow": 0.0, "driveH": "11h 47m", "breakTxt": "1h 30m", "totalH": "13h 17m", "depart": "Sat 6:30 AM", "arrive": "Sat 7:47 PM", "timeline": [["Jorabat (Guwahati bypass)", "Sat 6:30 AM"], ["Jakhalabandha", "Sat 8:41 AM"], ["Bokakhat", "Sat 10:28 AM"], ["Tinsukia", "Sat 5:30 PM"], ["Roing", "Sat 7:47 PM"]], "end": 91.78824076319906, "date": "Sat, Dec 19", "start": 78.5}, {"dir": "stay", "tag": "Roing", "title": "Arrival rest day", "date": "Sun, Dec 20", "drivers": "—", "stay": "Roing", "stops": "Sleep in · Sally Lake · meet early arrivals", "caution": "Car check: tyres, oil, coolant.", "d": 100, "segs": [], "km": 0}, {"dir": "stay", "tag": "Roing", "title": "JNV Roing reunion", "date": "Mon, Dec 21", "drivers": "—", "stay": "Roing", "stops": "School campus · Sally Lake", "caution": "", "d": 101, "segs": [], "km": 0}, {"dir": "stay", "tag": "Roing", "title": "Get-together · local", "date": "Tue, Dec 22", "drivers": "—", "stay": "Roing", "stops": "Optional: Mayodia Pass day trip (56 km each way, ~2.5 hrs) · Bhismaknagar ruins", "caution": "Mayodia: leave by 8 AM, back before dark; carry snow socks.", "d": 102, "segs": [], "km": 0}, {"dir": "stay", "tag": "Roing", "title": "Get-together · prep for return", "date": "Wed, Dec 23", "drivers": "—", "stay": "Roing", "stops": "Fill the tank, check tyres, withdraw cash", "caution": "Sleep early — 4:30 AM start tomorrow.", "d": 103, "segs": [], "km": 0}, {"d": 6, "dir": "ret", "tag": "Return · 4 drivers", "title": "Roing → Tinsukia → Kaziranga → Guwahati → Bongaigaon", "segs": ["s12", "s11", "s10", "s9", "s8b"], "abs0": 196.5, "breaks": 2.0, "drivers": "4 drivers", "stay": "Bongaigaon (NH27 highway hotels)", "stops": "Tinsukia (breakfast, fuel) · Jorhat · Kaziranga · Nagaon (lunch) · Guwahati bypass (tea) · Nalbari", "caution": "Slow Assam 2-lane done in daylight; the dark hours fall on the 4-lane after Nagaon.", "km": 745, "slow": 0.23, "driveH": "14h 54m", "breakTxt": "2h 00m", "totalH": "16h 55m", "depart": "Thu 4:30 AM", "arrive": "Thu 9:25 PM", "timeline": [["Roing", "Thu 4:30 AM"], ["Tinsukia", "Thu 7:02 AM"], ["Bokakhat", "Thu 2:08 PM"], ["Jakhalabandha", "Thu 3:55 PM"], ["Jorabat (Guwahati bypass)", "Thu 6:07 PM"], ["Bongaigaon", "Thu 9:25 PM"]], "end": 213.42153359286846, "date": "Thu, Dec 24", "start": 196.5}, {"d": 7, "dir": "ret", "tag": "Return · drop Raju", "title": "Bongaigaon → Siliguri (drop Raju) → Purnia → Muzaffarpur", "segs": ["s8a", "s7"], "abs0": 220.5, "breaks": 1.5, "halts": {"sil": 0.5}, "haltTxt": {"sil": "drop Raju + breakfast, 30 min"}, "drivers": "4 drivers → 3 after Siliguri", "stay": "Muzaffarpur (bypass hotels) — keeps the Bihar 2-lane for daylight tomorrow", "stops": "Dhupguri · Siliguri (drop Raju) · Kishanganj · Purnia (lunch) · Kosi bridge · Darbhanga", "caution": "Christmas Day — town traffic around Siliguri and Purnia.", "km": 728, "slow": 0.152, "driveH": "11h 53m", "breakTxt": "2h 00m", "totalH": "13h 54m", "depart": "Fri 4:30 AM", "arrive": "Fri 6:24 PM", "timeline": [["Bongaigaon", "Fri 4:30 AM"], ["Siliguri", "Fri 9:23 AM (drop Raju + breakfast, 30 min)"], ["Muzaffarpur", "Fri 6:24 PM"]], "end": 234.3941813629927, "date": "Fri, Dec 25", "start": 220.5}, {"d": 8, "dir": "ret", "tag": "Return · drop Manish", "title": "Muzaffarpur → Ghazipur → Varanasi → Prayagraj (drop Manish) → Rewa → Jabalpur", "segs": ["s6", "s15", "s14b"], "abs0": 245.5, "breaks": 2.0, "halts": {"pry": 0.5}, "haltTxt": {"pry": "drop Manish, 30 min"}, "drivers": "3 drivers → 2 after Prayagraj", "stay": "Jabalpur (ring-road hotels)", "stops": "Chhapra (breakfast) · Ghazipur · Varanasi ring road (lunch) · Prayagraj (drop Manish) · Rewa (tea) · Katni", "caution": "Morning fog on the Bihar 2-lane — start later if it's thick. Last 3–4 hrs (Rewa → Jabalpur) in the dark.", "km": 750, "slow": 0.107, "driveH": "14h 20m", "breakTxt": "2h 30m", "totalH": "16h 51m", "depart": "Sat 5:30 AM", "arrive": "Sat 10:21 PM", "timeline": [["Muzaffarpur", "Sat 5:30 AM"], ["Ghazipur", "Sat 11:00 AM"], ["Prayagraj", "Sat 2:56 PM (drop Manish, 30 min)"], ["Jabalpur", "Sat 10:21 PM"]], "end": 262.3513522770017, "date": "Sat, Dec 26", "start": 245.5}, {"d": 9, "dir": "ret", "tag": "Return · drop Anil", "title": "Jabalpur → Nagpur (drop Anil) → Hyderabad", "segs": ["s14a", "s1"], "abs0": 269.0, "breaks": 1.5, "halts": {"ngp": 0.5}, "haltTxt": {"ngp": "drop Anil + breakfast, 30 min"}, "drivers": "2 drivers to Nagpur, then you alone", "stay": "Home (Mon Dec 28 spare before office)", "stops": "Seoni (tea) · Nagpur (drop Anil) · Adilabad (lunch) · Nirmal · Kamareddy", "caution": "Solo for the last ~500 km, mostly daylight.", "km": 785, "slow": 0.102, "driveH": "11h 37m", "breakTxt": "2h 00m", "totalH": "13h 38m", "depart": "Sun 5:00 AM", "arrive": "Sun 6:38 PM", "timeline": [["Jabalpur", "Sun 5:00 AM"], ["Nagpur", "Sun 10:03 AM (drop Anil + breakfast, 30 min)"], ["Hyderabad", "Sun 6:38 PM"]], "end": 282.62918368094773, "date": "Sun, Dec 27", "start": 269.0}], "stops": [{"id": "hyd", "type": "home", "note": "Start Wed Dec 16, 10:00 PM (solo to Nagpur) · Home Sun 6:38 PM Dec 27"}, {"id": "ngp", "type": "pick", "note": "Anil joins ~Thu 6:27 AM Dec 17 (breakfast, 45 min) — he comes from Pune by overnight train/bus or first flight · Drop ~Sun 10:03 AM Dec 27"}, {"id": "pry", "type": "pick", "note": "Manish joins ~Thu 6:52 PM Dec 17 (early dinner, 1 hr) — saves ~400 km vs a Lucknow pickup · Drop ~Sat 2:56 PM Dec 26"}, {"id": "sil", "type": "pick", "note": "Raju joins ~Fri 1:59 PM Dec 18 (late lunch, 1 hr) · Drop ~Fri 9:23 AM Dec 25"}, {"id": "ghy", "type": "night", "note": "REST STOP: hotel night Fri Dec 18 (arrive ~Fri 10:54 PM, leave Sat 6:30 AM) — stay on the Jorabat/Khanapara side, on the way out"}, {"id": "roi", "type": "dest", "note": "JNV Roing · Arrive ~Sat 7:47 PM Dec 19 · Sun Dec 20 rest day · Reunion and get-together Dec 21–23 · Leave 4:30 AM Dec 24"}, {"id": "tin", "type": "opt", "note": "Option: stop the night here on Sat Dec 19 (~5:30 PM) and drive the last 85 km to Roing in daylight on Sunday (~2.5 hrs)"}, {"id": "bng", "type": "night", "note": "Return night stay Thu Dec 24 (~Thu 9:25 PM) · NH27 highway hotels"}, {"id": "muz", "type": "night", "note": "Return night stay Fri Dec 25 (~Fri 6:24 PM) · keeps the Bihar 2-lane for daylight"}, {"id": "jbp", "type": "night", "note": "Return night stay Sat Dec 26 (~Sat 10:21 PM) · ring-road hotels"}, {"id": "chp", "type": "warn", "note": "Ghazipur → Chhapra → Muzaffarpur: 2-lane, unlit, peak fog hours on the outbound night run (~11:40 PM–5:40 AM). Plan-B: hotels in Chhapra or Muzaffarpur"}, {"id": "koh", "type": "warn", "note": "Kaziranga animal corridors: 40 km/h, camera-enforced; no stopping or honking. Passed in daylight both ways"}, {"id": "seo", "type": "warn", "note": "Pench tiger corridor on NH44: animal underpasses, don't stop; fuel at Seoni"}, {"id": "ilp", "type": "check", "note": "Arunachal entry gate: Inner Line Permit and ID checked"}, {"id": "may", "type": "opt", "note": "Optional day trip from Roing: Mayodia Pass 2,655 m, 56 km, ~2.5 hrs each way, daylight only"}], "food": ["kmr", "nml", "adb", "lkd", "ktn", "mhr", "rew", "vns", "gzp", "dbg", "kosi", "pur", "kis", "dhp", "ngn", "jrt", "svs", "dib"], "stations": [{"id": "hyd", "name": "Hyderabad", "lat": 17.385, "lon": 78.487, "fb": 0}, {"id": "ngp", "name": "Nagpur", "lat": 21.146, "lon": 79.088, "fb": 0}, {"id": "seo", "name": "Seoni", "lat": 22.08, "lon": 79.54, "fb": 0}, {"id": "jbp", "name": "Jabalpur", "lat": 23.18, "lon": 79.94, "fb": 1}, {"id": "rew", "name": "Rewa", "lat": 24.53, "lon": 81.3, "fb": 1}, {"id": "pry", "name": "Prayagraj", "lat": 25.44, "lon": 81.85, "fb": 2}, {"id": "vns", "name": "Varanasi", "lat": 25.32, "lon": 82.97, "fb": 2}, {"id": "gzp", "name": "Ghazipur", "lat": 25.58, "lon": 83.58, "fb": 2}, {"id": "chp", "name": "Chhapra", "lat": 25.78, "lon": 84.73, "fb": 3}, {"id": "muz", "name": "Muzaffarpur", "lat": 26.12, "lon": 85.39, "fb": 3}, {"id": "pur", "name": "Purnia", "lat": 25.78, "lon": 87.47, "fb": 3}, {"id": "sil", "name": "Siliguri", "lat": 26.727, "lon": 88.395, "fb": 2}, {"id": "bng", "name": "Bongaigaon", "lat": 26.48, "lon": 90.56, "fb": 2}, {"id": "ghy", "name": "Guwahati", "lat": 26.13, "lon": 91.75, "fb": 2}, {"id": "koh", "name": "Kaziranga", "lat": 26.58, "lon": 93.38, "fb": 2}, {"id": "jrt", "name": "Jorhat", "lat": 26.75, "lon": 94.2, "fb": 2}, {"id": "dib", "name": "Dibrugarh", "lat": 27.47, "lon": 94.91, "fb": 2}, {"id": "roi", "name": "Roing", "lat": 28.143, "lon": 95.843, "fb": 1}, {"id": "may", "name": "Mayodia Pass", "lat": 28.27, "lon": 95.9, "fb": 1}], "zones": [{"name": "Indo-Gangetic dense-fog belt (eastern UP, Bihar, Terai)", "lvl": 3, "poly": [[79.6, 26.1], [80.4, 27.2], [83.0, 27.5], [85.5, 27.1], [88.2, 26.9], [88.6, 26.3], [88.2, 25.2], [86.0, 25.1], [84.0, 25.2], [82.5, 25.1], [80.8, 25.6]]}, {"name": "Central UP / Bundelkhand: moderate fog", "lvl": 2, "poly": [[78.0, 24.6], [78.2, 25.9], [79.6, 26.1], [80.8, 25.6], [80.4, 24.7], [79.2, 24.3]]}, {"name": "Vindhya edge (Rewa → Prayagraj): moderate fog", "lvl": 2, "poly": [[80.4, 24.7], [80.8, 25.6], [82.5, 25.1], [82.4, 24.3], [81.2, 24.0]]}, {"name": "Brahmaputra valley: river and radiation fog", "lvl": 2, "poly": [[88.6, 26.3], [88.2, 26.9], [89.9, 26.85], [91.6, 26.75], [93.0, 26.95], [94.3, 27.35], [95.4, 27.95], [95.95, 27.85], [95.5, 27.25], [94.4, 26.6], [93.2, 26.2], [92.0, 25.95], [90.5, 26.05], [89.5, 26.1]]}, {"name": "Deccan / Vidarbha: fog uncommon", "lvl": 0, "poly": [[77.6, 16.9], [77.6, 21.6], [80.0, 22.6], [80.4, 21.0], [79.6, 17.0]]}]};
+const {P,T,S,days,stops,food,stations,zones}=D;
+const SM=Object.fromEntries(S.map(s=>[s.id,s]));
+const $=id=>document.getElementById(id);
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const col={exp:"var(--exp)",nh4:"var(--nh4)",nh2:"var(--nh2)",zone:"var(--zone)",hill:"var(--hill)"};
+const colHex={exp:"#7048e8",nh4:"#1971c2",nh2:"#e8590c",zone:"#c92a2a",hill:"#2b8a3e"};
+const hm=h=>{const m=Math.round(h*60);return Math.floor(m/60)+"h "+String(m%60).padStart(2,"0")+"m";};
+const nm=id=>P[id][2]||id;
+const pad=n=>String(n).padStart(2,"0");
+
+/* ---------- static panels that do not need d3 ---------- */
+const pDays=$("pDays");const tagCls={out:"t-out",ret:"t-ret",stay:"t-stay"};
+days.forEach(x=>{
+ const el=document.createElement("div");el.className="day";el.dataset.d=x.d;
+ let h=`<div class="dh"><b>${x.km?`Leg ${x.d} · `:""}${x.date}</b><span class="tag ${tagCls[x.dir]}">${esc(x.tag)}</span></div><div class="leg">${esc(x.title)}</div>`;
+ if(x.km){
+  h+=`<div class="tl">${x.timeline.map((t,i)=>`<span>${esc(t[0])} <i>${esc(t[1])}</i></span>${i<x.timeline.length-1?"→":""}`).join("")}</div>`;
+  h+=`<div class="bar">${x.segs.map(id=>`<div title="${esc(SM[id].name)}" style="flex:${SM[id].km/SM[id].avg};background:${col[SM[id].type]}"></div>`).join("")}</div>`;
+  h+=`<div class="meta">📏 ${x.km.toLocaleString("en-IN")} km · 🚗 ${x.driveH} + ${x.breakTxt} breaks = <b>${x.totalH}</b><br>👥 ${esc(x.drivers)}<br>🍽 ${esc(x.stops)}<br>🛏 ${esc(x.stay)}</div><div class="meta" id="dx${x.d}"></div>`;
+ } else h+=`<div class="meta">📍 ${esc(x.stops)}<br>🛏 ${esc(x.stay)}</div>`;
+ if(x.caution)h+=`<div class="cau">⚠ ${esc(x.caution)}</div>`;
+ el.innerHTML=h;pDays.appendChild(el);
+});
+$("tTypes").innerHTML="<tr><th>Road type</th><th>Limit for cars</th><th>Planning avg</th></tr>"+Object.entries(T).map(([k,v])=>`<tr><td><i class="rt" style="background:${col[k]}"></i>${esc(v.label)}</td><td>${esc(v.limit)}</td><td class="n">${esc(v.avg)}</td></tr>`).join("");
+$("tSec").innerHTML="<tr><th>Section</th><th>km</th><th>Avg</th><th>Time</th><th>Notes</th></tr>"+S.map(s=>`<tr><td><i class="rt" style="background:${col[s.type]}"></i><b>${esc(s.name)}</b></td><td class="n">${s.km}</td><td class="n">${s.avg}</td><td class="n">${hm(s.km/s.avg)}</td><td>${esc(s.note)}</td></tr>`).join("");
+document.querySelectorAll(".tabs button").forEach(b=>b.addEventListener("click",()=>openTab(b.dataset.p)));
+function openTab(p){document.querySelectorAll(".tabs button").forEach(x=>x.classList.toggle("on",x.dataset.p===p));document.querySelectorAll(".pane").forEach(x=>x.classList.toggle("on",x.id===p));}
+
+const status=$("status");
+if(typeof d3==="undefined"){status.textContent="Map library could not load (offline?). The day plan and tables still work.";return;}
+
+/* ---------- time & sun ---------- */
+const TRIP0=Date.UTC(2026,11,15,18,30); // Wed Dec 16 00:00 IST
+const WD=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+function clk(absH){const d=new Date(TRIP0+absH*3600e3+330*60000);const hh=d.getUTCHours(),mm=d.getUTCMinutes();
+ return {date:`${WD[d.getUTCDay()]} Dec ${d.getUTCDate()}`,dnum:d.getUTCDate(),hour:hh+mm/60,h:hh,time:`${hh%12||12}:${pad(mm)} ${hh<12?"AM":"PM"}`,key:`2026-12-${pad(d.getUTCDate())}`};}
+function sun(lat,lon,doy){const r=Math.PI/180,g=2*Math.PI/365*(doy-1);
+ const eq=229.18*(0.000075+0.001868*Math.cos(g)-0.032077*Math.sin(g)-0.014615*Math.cos(2*g)-0.040849*Math.sin(2*g));
+ const de=0.006918-0.399912*Math.cos(g)+0.070257*Math.sin(g)-0.006758*Math.cos(2*g)+0.000907*Math.sin(2*g)-0.002697*Math.cos(3*g)+0.00148*Math.sin(3*g);
+ const ha=Math.acos(Math.cos(90.833*r)/(Math.cos(lat*r)*Math.cos(de))-Math.tan(lat*r)*Math.tan(de))/r;
+ return {rise:(720-4*(lon+ha)-eq+330)/60,set:(720-4*(lon-ha)-eq+330)/60};}
+function isDark(absH,lon,lat){const c=clk(absH);const s=sun(lat,lon,334+c.dnum);return c.hour<s.rise||c.hour>s.set;}
+
+/* ---------- build the timed track ---------- */
+const travelDays=days.filter(x=>x.segs.length);
+const pieces=[],dayMeta={};let cum=0;
+function densify(cs){const out=[cs[0]];for(let i=1;i<cs.length;i++){const a=cs[i-1],b=cs[i];const km=d3.geoDistance(a,b)*6371;const n=Math.max(1,Math.ceil(km/12));const f=d3.geoInterpolate(a,b);for(let j=1;j<=n;j++)out.push(f(j/n));}return out;}
+travelDays.forEach(x=>{
+ const dh=x.segs.reduce((a,id)=>a+SM[id].km/SM[id].avg,0),scale=(dh+x.breaks+(x.slow||0))/dh;
+ let abs=x.abs0;const c0=cum,a0=abs;let prev=null;
+ x.segs.forEach((id,i)=>{
+  const s=SM[id];let ids=s.pts.slice(),fwd;
+  if(prev!=null)fwd=ids[0]===prev?true:(ids[ids.length-1]===prev?false:true);
+  else{const nx=x.segs[1]?SM[x.segs[1]].pts:null;fwd=nx?nx.includes(ids[ids.length-1]):x.dir==="out";}
+  if(!fwd)ids.reverse();
+  const cs=densify(ids.map(k=>[P[k][0],P[k][1]]));
+  const L=[];let tot=0;for(let j=1;j<cs.length;j++){const l=d3.geoDistance(cs[j-1],cs[j]);L.push(l);tot+=l;}
+  const dur=s.km/s.avg*scale;let acc=0;
+  for(let j=1;j<cs.length;j++){const f0=acc/tot;acc+=L[j-1];const f1=acc/tot;
+   pieces.push({day:x.d,dir:x.dir,sec:id,type:s.type,avg:s.avg,a:cs[j-1],b:cs[j],t0:abs+dur*f0,t1:abs+dur*f1,c0:cum+dur*f0,c1:cum+dur*f1,km:s.km*L[j-1]/tot});}
+  abs+=dur;cum+=dur;prev=ids[ids.length-1];
+  const hl=x.halts&&x.halts[prev];if(hl){abs+=hl;cum+=hl;}
+ });
+ dayMeta[x.d]={c0,c1:cum,a0,a1:abs};
+});
+const CUM=cum;
+pieces.forEach(p=>{p.m=[(p.a[0]+p.b[0])/2,(p.a[1]+p.b[1])/2];p.tm=(p.t0+p.t1)/2;p.dur=p.t1-p.t0;p.st=nearestSt(p.m);p.dark=isDark(p.tm,p.m[0],p.m[1]);});
+function nearestSt(m){let bi=0,bd=1e9;stations.forEach((s,i)=>{const dx=(s.lon-m[0])*Math.cos(m[1]*Math.PI/180),dy=s.lat-m[1],d=dx*dx+dy*dy;if(d<bd){bd=d;bi=i;}});return bi;}
+function dayOfC(c){for(const x of travelDays){const m=dayMeta[x.d];if(c<=m.c1+1e-9)return x;}return travelDays[travelDays.length-1];}
+function posAt(c){let lo=0,hi=pieces.length-1;if(c<=pieces[0].c0)return{p:pieces[0],xy:pieces[0].a,abs:pieces[0].t0};
+ while(lo<hi){const mid=(lo+hi+1)>>1;if(pieces[mid].c0<=c)lo=mid;else hi=mid-1;}
+ const p=pieces[lo];if(c>=p.c1)return{p,xy:p.b,abs:p.t1+(c-p.c1)};
+ const f=(c-p.c0)/(p.c1-p.c0);return{p,xy:d3.geoInterpolate(p.a,p.b)(f),abs:p.t0+f*(p.t1-p.t0)};}
+
+/* ---------- weather model ---------- */
+const raw=stations.map(()=>[]);let wx=null,fc=null,fcDaily=null;
+const FB=[0.03,0.15,0.3,0.45];
+const model={rh:93,w:8,n:3};
+function computeWx(){
+ if(!raw.some(r=>r.length)){wx=null;return;}
+ wx=stations.map((s,i)=>{
+  const rows=raw[i];if(!rows.length)return null;const hT=Array(24).fill(0),hN=Array(24).fill(0),hF=Array(24).fill(0);const nights={},daysA={};
+  rows.forEach(r=>{hT[r.h]+=r.T;hN[r.h]++;const f=r.RH>=model.rh&&r.W<model.w;if(f)hF[r.h]++;
+   let nk=null;if(r.h>=20)nk=r.date;else if(r.h<9){const dd=new Date(r.date+"T00:00Z");dd.setUTCDate(dd.getUTCDate()-1);nk=dd.toISOString().slice(0,10);}
+   if(nk){nights[nk]=nights[nk]||{c:0,n:0};nights[nk].n++;if(f)nights[nk].c++;}
+   const dn=+r.date.slice(8,10);if(dn>=15&&dn<=30){const d=daysA[r.date]=daysA[r.date]||{mn:99,mx:-99,p:0};d.mn=Math.min(d.mn,r.T);d.mx=Math.max(d.mx,r.T);d.p+=r.P||0;}});
+  const nv=Object.values(nights).filter(v=>v.n>=10),dv=Object.values(daysA);
+  return {hourT:hT.map((t,h)=>hN[h]?t/hN[h]:null),fogP:hF.map((f,h)=>hN[h]?f/hN[h]:null),
+   fogn:nv.length?nv.filter(v=>v.c>=model.n).length/nv.length:null,
+   tmin:dv.length?d3.mean(dv,d=>d.mn):null,tmax:dv.length?d3.mean(dv,d=>d.mx):null,cold:dv.length?d3.min(dv,d=>d.mn):null,
+   rain:dv.length?dv.filter(d=>d.p>=1).length/dv.length:null,years:new Set(rows.map(r=>r.date.slice(0,4))).size};});
+}
+function fcAt(si,absH){if(!fc)return null;const k=Math.round(absH);return fc[si][k]||null;}
+function fogP(si,absH){const f=fcAt(si,absH);if(f&&f.vis!=null)return f.vis<500?0.9:f.vis<1000?0.65:f.vis<2000?0.3:0.04;
+ const h=clk(absH).h;if(wx&&wx[si]&&wx[si].fogP[h]!=null)return wx[si].fogP[h];
+ return (h>=20||h<9)?FB[stations[si].fb]:0.02;}
+function tempAt(si,absH){const f=fcAt(si,absH);if(f&&f.t!=null)return f.t;const h=clk(absH).h;return wx&&wx[si]?wx[si].hourT[h]:null;}
+const fogCls=p=>p==null?-1:p<0.1?0:p<0.25?1:p<0.45?2:3;
+const FOGC=["#51cf66","#fcc419","#ff922b","#e03131"],FOGN=["Low","Moderate","High","Very high"];
+const tScale=d3.scaleSequential(d3.interpolateTurbo).domain([0,32]);
+const spScale=d3.scaleSequential(d3.interpolateRdYlGn).domain([35,75]);
+const dayCol=d3.scaleOrdinal(d3.schemeTableau10).domain(travelDays.map(x=>x.d));
+
+/* ---------- filters & layers state ---------- */
+const st={mode:"fog",dir:"all",days:new Set(travelDays.map(x=>x.d)),types:new Set(Object.keys(T)),risk:0,hide:false,metric:"tmin",
+ L:{route:true,zones:true,stations:true,vals:true,stops:true,food:false,caution:true,labels:true,car:true,grat:false}};
+const layerDefs=[["route","Route"],["zones","Fog-belt zones"],["stations","Weather stations"],["vals","Station value labels"],["stops","Night stays & pickups"],["food","Food / fuel stops"],["caution","Caution & ILP gate"],["labels","Place labels"],["car","Car (trip clock)"],["grat","Lat/long grid"]];
+$("cLayers").innerHTML=layerDefs.map(([k,l])=>`<label class="chk"><input type="checkbox" data-l="${k}" ${st.L[k]?"checked":""}> ${l}</label>`).join("");
+$("cLayers").addEventListener("change",e=>{const k=e.target.dataset.l;if(k){st.L[k]=e.target.checked;applyLayers();}});
+$("cDays").innerHTML=travelDays.map(x=>`<span class="chip on" data-d="${x.d}" title="${esc(x.title)}">L${x.d} ${x.date.slice(5)}</span>`).join("");
+$("cTypes").innerHTML=Object.keys(T).map(k=>`<span class="chip on" data-t="${k}"><i class="rt" style="background:${col[k]}"></i>${esc(T[k].label.split(" (")[0].replace("Access-controlled ",""))}</span>`).join("");
+$("cDays").addEventListener("click",e=>{const c=e.target.closest(".chip");if(!c)return;const d=+c.dataset.d;st.days.has(d)?st.days.delete(d):st.days.add(d);syncChips();refresh();});
+$("cTypes").addEventListener("click",e=>{const c=e.target.closest(".chip");if(!c)return;const t=c.dataset.t;st.types.has(t)?st.types.delete(t):st.types.add(t);syncChips();refresh();});
+$("dAll").addEventListener("click",e=>{e.preventDefault();travelDays.forEach(x=>st.days.add(x.d));syncChips();refresh();});
+$("dNone").addEventListener("click",e=>{e.preventDefault();st.days.clear();syncChips();refresh();});
+function syncChips(){document.querySelectorAll("#cDays .chip").forEach(c=>c.classList.toggle("on",st.days.has(+c.dataset.d)));document.querySelectorAll("#cTypes .chip").forEach(c=>c.classList.toggle("on",st.types.has(c.dataset.t)));}
+$("cMode").addEventListener("change",e=>{st.mode=e.target.value;refresh();});
+$("cDir").addEventListener("change",e=>{st.dir=e.target.value;refresh();});
+$("cRisk").addEventListener("change",e=>{st.risk=+e.target.value;refresh();});
+$("cHide").addEventListener("change",e=>{st.hide=e.target.checked;refresh();});
+$("cMetric").addEventListener("change",e=>{st.metric=e.target.value;drawStations();});
+[["sRh","vRh","rh","%"],["sW","vW","w"," km/h"],["sN","vN","n"," hrs"]].forEach(([s,v,k,u])=>$(s).addEventListener("input",e=>{model[k]=+e.target.value;$(v).textContent=model[k]+u;computeWx();refreshAll();}));
+
+/* ---------- map ---------- */
+const svg=d3.select("#map");
+const W=()=>svg.node().clientWidth,H=()=>svg.node().clientHeight;
+const proj=d3.geoMercator();
+proj.fitExtent([[16,16],[W()-16,H()-16]],{type:"Feature",geometry:{type:"MultiPoint",coordinates:[[76.6,16.6],[97.0,29.0]]}});
+const path=d3.geoPath(proj);
+const root=svg.append("g");
+const gBase=root.append("g"),gZone=root.append("g"),gGrat=root.append("g"),gRoute=root.append("g"),gSt=root.append("g"),gFood=root.append("g"),gStops=root.append("g"),gLbl=root.append("g"),gCar=root.append("g");
+gGrat.append("path").datum(d3.geoGraticule().step([2,2])()).attr("d",path).attr("fill","none").attr("stroke","var(--border)").attr("stroke-opacity",.5).attr("vector-effect","non-scaling-stroke");
+zones.forEach(z=>{let r=z.poly.concat([z.poly[0]]);if(d3.geoArea({type:"Polygon",coordinates:[r]})>2*Math.PI)r=r.slice().reverse();z.ring=r;});
+const zp=gZone.selectAll("path").data(zones).join("path").attr("d",z=>path({type:"Polygon",coordinates:[z.ring]}))
+ .attr("fill",z=>FOGC[z.lvl]).attr("fill-opacity",z=>z.lvl?0.22:0.12).attr("stroke",z=>FOGC[z.lvl]).attr("stroke-opacity",.7).attr("stroke-dasharray","4 3").attr("vector-effect","non-scaling-stroke");
+zp.on("mousemove",(e,z)=>tip(e,`<b>${esc(z.name)}</b><br>Indicative fog belt: <span class="pill" style="background:${FOGC[z.lvl]}">${FOGN[z.lvl]}</span>`)).on("mouseleave",hideTip);
+let k=1;
+const rp=gRoute.selectAll("path").data(pieces).join("path").attr("fill","none").attr("stroke-linecap","round").attr("stroke-width",4.5).attr("vector-effect","non-scaling-stroke").style("cursor","pointer");
+rp.on("mousemove",(e,p)=>tip(e,pieceHtml(p))).on("mouseleave",hideTip).on("click",(e,p)=>{setClock(p.c0+(p.c1-p.c0)/2);});
+function pieceD(p){const a=proj(p.a),b=proj(p.b);let dx=b[0]-a[0],dy=b[1]-a[1];const L=Math.hypot(dx,dy)||1;const o=(p.dir==="out"?-1:1)*2.6/k;const nx=-dy/L*o,ny=dx/L*o;return `M${a[0]+nx},${a[1]+ny}L${b[0]+nx},${b[1]+ny}`;}
+function pieceHtml(p){const c=clk(p.tm),f=fogP(p.st,p.tm),t=tempAt(p.st,p.tm),fcH=fcAt(p.st,p.tm);
+ return `<b>Leg ${p.day} · ${esc(SM[p.sec].name)}</b><br>${c.date}, ~${c.time} · ${p.dir==="out"?"outbound":"return"}<br><i class="rt" style="background:${colHex[p.type]}"></i>${esc(T[p.type].label)} · plan ${p.avg} km/h<br>${p.dark?"🌙 Dark":"☀️ Daylight"} · Fog risk <span class="pill" style="background:${FOGC[fogCls(f)]}">${FOGN[fogCls(f)]} ${Math.round(f*100)}%</span><br>🌡 ${t==null?"n/a":t.toFixed(0)+"°C"} · nearest station ${esc(stations[p.st].name)}${fcH?" · <b>forecast</b>":""}`;}
+function visible(p){if(!st.days.has(p.day)||!st.types.has(p.type))return false;if(st.dir!=="all"&&p.dir!==st.dir)return false;
+ if(st.risk===9)return p.dark;if(st.risk>0)return fogCls(fogP(p.st,p.tm))>=st.risk;return true;}
+function pieceColor(p){switch(st.mode){case"type":return colHex[p.type];case"speed":return spScale(p.avg);case"day":return dayCol(p.day);case"dark":return p.dark?"#364fc7":"#fab005";
+ case"fog":return FOGC[Math.max(0,fogCls(fogP(p.st,p.tm)))];case"temp":{const t=tempAt(p.st,p.tm);return t==null?"#adb5bd":tScale(t);}}}
+// stops & food & labels
+const sc={home:"#212529",pick:"var(--pick)",pickn:"var(--pick)",night:"var(--night)",dest:"#e03131",warn:"var(--warnc)",check:"#495057",opt:"var(--hill)"};
+const mainStops=stops.filter(s=>!["warn","check","opt"].includes(s.type)),cauStops=stops.filter(s=>["warn","check","opt"].includes(s.type));
+function stopG(g,data,r){const s=g.selectAll("g").data(data).join("g").style("cursor","pointer");
+ s.append("circle").attr("r",d=>r(d)).attr("fill",d=>sc[d.type]).attr("stroke",d=>d.type==="pickn"?"var(--night)":"#fff").attr("stroke-width",d=>d.type==="pickn"?3:2).attr("vector-effect","non-scaling-stroke");
+ s.on("mousemove",(e,d)=>tip(e,`<b>${esc(d.id==="ilp"?"ILP check gate":nm(d.id))}</b><br>${esc(d.note)}`)).on("mouseleave",hideTip);return s;}
+const gS1=gStops.append("g"),gS2=gStops.append("g");
+const sMain=stopG(gS1,mainStops,()=>7.5),sCau=stopG(gS2,cauStops,()=>5.5);
+const fd=gFood.selectAll("g").data(food).join("g");
+fd.append("circle").attr("r",3.5).attr("fill","#868e96").attr("stroke","#fff").attr("stroke-width",1).attr("vector-effect","non-scaling-stroke");
+fd.on("mousemove",(e,i)=>tip(e,`<b>${esc(nm(i))}</b><br>Food / fuel / tea stop`)).on("mouseleave",hideTip);
+const lblOff={hyd:[10,4],sgr:[10,4],lko:[-10,-10],gzp:[8,16],sil:[-10,-12],bng:[0,-13],roi:[10,5],koh:[0,16],seo:[10,4],ilp:[10,4],may:[10,0]};
+const lblAnc={pry:"end",sil:"end",bng:"middle",koh:"middle",ghy:"end",muz:"end"};
+const lb=gLbl.selectAll("text.slbl").data(stops).join("text").attr("class","lbl slbl").attr("text-anchor",s=>lblAnc[s.id]||"start").text(s=>s.id==="ilp"?"ILP gate":nm(s.id));
+const fl=gLbl.selectAll("text.flbl").data(food.filter(i=>P[i][2])).join("text").attr("class","lbl flbl").text(i=>nm(i));
+const ctry=[["NEPAL",84.0,28.2],["BHUTAN",90.4,27.5],["BANGLADESH",90.2,23.7],["MYANMAR",95.6,23.0],["Bay of Bengal",88.0,19.2]];
+const cl=gLbl.selectAll("text.ctry").data(ctry).join("text").attr("class","lbl ctry").attr("text-anchor","middle").text(c=>c[0]);
+// stations
+const sg=gSt.selectAll("g").data(stations).join("g").style("cursor","pointer");
+sg.append("rect").attr("x",-7).attr("y",-7).attr("width",14).attr("height",14).attr("rx",3).attr("stroke","#fff").attr("stroke-width",1.5).attr("vector-effect","non-scaling-stroke");
+const sv=gLbl.selectAll("text.vlbl").data(stations).join("text").attr("class","lbl vlbl").attr("text-anchor","middle");
+sg.on("mousemove",(e,s)=>tip(e,stationTip(stations.indexOf(s)))).on("mouseleave",hideTip).on("click",(e,s)=>showStation(stations.indexOf(s)));
+// car
+const car=gCar.append("g");car.append("circle").attr("r",11).attr("fill","#212529").attr("fill-opacity",.15);
+car.append("circle").attr("r",6.5).attr("fill","#fff").attr("stroke","#212529").attr("stroke-width",3).attr("vector-effect","non-scaling-stroke");
+car.append("text").attr("y",-12).attr("text-anchor","middle").attr("font-size",16).text("🚙");
+
+function place(){
+ rp.attr("d",pieceD);
+ const tr=(id,sc2)=>{const p=proj(P[id]);return `translate(${p[0]},${p[1]}) scale(${1/k})`;};
+ sMain.attr("transform",d=>tr(d.id));sCau.attr("transform",d=>tr(d.id));fd.attr("transform",i=>tr(i));
+ sg.attr("transform",s=>{const p=proj([s.lon,s.lat]);return `translate(${p[0]+14/k},${p[1]+12/k}) scale(${1/k})`;});
+ sv.attr("x",s=>proj([s.lon,s.lat])[0]+14/k).attr("y",s=>proj([s.lon,s.lat])[1]+30/k).attr("font-size",11/k).attr("stroke-width",3/k);
+ lb.attr("x",s=>proj(P[s.id])[0]+(lblOff[s.id]||[10,4])[0]/k).attr("y",s=>proj(P[s.id])[1]+(lblOff[s.id]||[10,4])[1]/k).attr("font-size",13/k).attr("stroke-width",3/k)
+   .attr("display",s=>{if(!st.L.labels)return"none";const cau=["ilp","may","seo","koh"].includes(s.id);if(cau&&(!st.L.caution||k<3))return"none";if(!cau&&!st.L.stops)return"none";return null;});
+ fl.attr("x",i=>proj(P[i])[0]+6/k).attr("y",i=>proj(P[i])[1]-5/k).attr("font-size",11/k).attr("stroke-width",2.5/k).attr("display",st.L.food&&st.L.labels&&k>=2.5?null:"none");
+ cl.attr("x",c=>proj([c[1],c[2]])[0]).attr("y",c=>proj([c[1],c[2]])[1]).attr("font-size",12/k).attr("stroke-width",3/k).attr("display",st.L.labels?null:"none");
+ placeCar();
+}
+function applyLayers(){gRoute.attr("display",st.L.route?null:"none");gZone.attr("display",st.L.zones?null:"none");gSt.attr("display",st.L.stations?null:"none");
+ sv.attr("display",st.L.stations&&st.L.vals?null:"none");gS1.attr("display",st.L.stops?null:"none");gS2.attr("display",st.L.caution?null:"none");
+ gFood.attr("display",st.L.food?null:"none");gCar.attr("display",st.L.car?null:"none");gGrat.attr("display",st.L.grat?null:"none");place();}
+const zoom=d3.zoom().scaleExtent([1,40]).on("zoom",e=>{root.attr("transform",e.transform);k=e.transform.k;place();});
+svg.call(zoom);
+function zoomTo(a1,b1,dur){const a=proj(a1),b=proj(b1);const dx=Math.abs(b[0]-a[0]),dy=Math.abs(b[1]-a[1]);const s=Math.min(40,0.9/Math.max(dx/W(),dy/H(),1e-6));const cx=(a[0]+b[0])/2,cy=(a[1]+b[1])/2;svg.transition().duration(dur??700).call(zoom.transform,d3.zoomIdentity.translate(W()/2-s*cx,H()/2-s*cy).scale(s));}
+let follow=false;
+$("bAll").addEventListener("click",()=>{follow=false;$("bCar").classList.remove("on");svg.transition().duration(600).call(zoom.transform,d3.zoomIdentity);});
+$("bUp").addEventListener("click",()=>zoomTo([79.5,22.8],[88.8,27.0]));
+$("bNe").addEventListener("click",()=>zoomTo([88.2,25.9],[96.3,28.5]));
+$("bCar").addEventListener("click",e=>{follow=!follow;e.currentTarget.classList.toggle("on",follow);if(follow)followCar(true);});
+
+/* ---------- tooltip ---------- */
+const tipEl=$("tip");
+function tip(e,h){tipEl.innerHTML=h;tipEl.style.display="block";const x=e.clientX+14,y=e.clientY+14;tipEl.style.left=Math.min(x,window.innerWidth-300)+"px";tipEl.style.top=Math.min(y,window.innerHeight-170)+"px";}
+function hideTip(){tipEl.style.display="none";}
+
+/* ---------- legend ---------- */
+function legend(){let h="";
+ if(st.mode==="type")h=Object.entries(T).map(([k2,v])=>`<span><i class="sw" style="border-color:${colHex[k2]}"></i>${esc(v.label)}</span>`).join("");
+ if(st.mode==="speed")h=`<span>Planning speed 35<i class="gr" style="background:linear-gradient(90deg,${[35,45,55,65,75].map(v=>spScale(v)).join(",")})"></i>75 km/h</span>`;
+ if(st.mode==="day")h=travelDays.map(x=>`<span><i class="sw" style="border-color:${dayCol(x.d)}"></i>L${x.d} ${x.date.slice(5)}</span>`).join("");
+ if(st.mode==="dark")h=`<span><i class="sw" style="border-color:#fab005"></i>Daylight when you pass</span><span><i class="sw" style="border-color:#364fc7"></i>Dark when you pass</span>`;
+ if(st.mode==="fog")h=FOGN.map((n,i)=>`<span><i class="sw" style="border-color:${FOGC[i]}"></i>${n} fog risk ${["<10%","10–25%","25–45%",">45%"][i]}</span>`).join("");
+ if(st.mode==="temp")h=`<span>Expected temperature 0<i class="gr" style="background:linear-gradient(90deg,${[0,8,16,24,32].map(v=>tScale(v)).join(",")})"></i>32 °C</span>`;
+ h+=`<span>· Outbound runs on the left of each road, return on the right · ■ weather station · ● stops</span>`;
+ $("legend").innerHTML=h;}
+
+/* ---------- stations ---------- */
+function metricVal(i){const w=wx&&wx[i];switch(st.metric){case"fogn":return w&&w.fogn!=null?{v:w.fogn,t:Math.round(w.fogn*100)+"%",c:FOGC[fogCls(w.fogn*0.6)]}:{v:null,t:FOGN[stations[i].fb][0],c:FOGC[stations[i].fb]};
+ case"tmin":return w&&w.tmin!=null?{v:w.tmin,t:w.tmin.toFixed(0)+"°",c:tScale(w.tmin)}:null;
+ case"tmax":return w&&w.tmax!=null?{v:w.tmax,t:w.tmax.toFixed(0)+"°",c:tScale(w.tmax)}:null;
+ case"rain":return w&&w.rain!=null?{v:w.rain,t:Math.round(w.rain*100)+"%",c:d3.interpolateBlues(0.3+w.rain)}:null;
+ case"fc":{const d=fcDaily&&fcDaily[i];if(!d)return null;const tr=Object.keys(d).filter(x=>x>="2026-12-16"&&x<="2026-12-28");if(!tr.length)return null;const mn=d3.min(tr,x=>d[x].mn);return{v:mn,t:"↓"+mn.toFixed(0)+"°",c:tScale(mn)};}}}
+function drawStations(){sg.select("rect").attr("fill",(s,i)=>{const m=metricVal(i);return m?m.c:"#adb5bd";});sv.text((s,i)=>{const m=metricVal(i);return m?m.t:"–";});}
+function stationTip(i){const s=stations[i],w=wx&&wx[i];let h=`<b>${esc(s.name)}</b> weather station<br>`;
+ if(w&&w.tmin!=null)h+=`Late-Dec avg: low ${w.tmin.toFixed(1)}°C · high ${w.tmax.toFixed(1)}°C<br>Coldest night seen: ${w.cold.toFixed(1)}°C<br>Fog-favourable nights: <b>${Math.round(w.fogn*100)}%</b> · rain days ${Math.round(w.rain*100)}%<br><span class="mini">${w.years} past Decembers, ERA5</span>`;
+ else h+=`Indicative fog level: ${FOGN[s.fb]} (offline fallback)`;return h+"<br><i>Click for the hourly profile</i>";}
+function showStation(i){openTab("pStation");const s=stations[i],w=wx&&wx[i];const el=$("pStation");
+ let h=`<div class="st-h"><h3>${esc(s.name)}</h3><div class="mini">${s.lat.toFixed(2)}°N, ${s.lon.toFixed(2)}°E · late-December climate (Dec 15–30)</div>`;
+ if(w&&w.tmin!=null){h+=`<div class="kv"><span>Average night low</span><b>${w.tmin.toFixed(1)} °C</b><span>Average day high</span><b>${w.tmax.toFixed(1)} °C</b><span>Coldest night seen</span><b>${w.cold.toFixed(1)} °C</b><span>Fog-favourable nights</span><b>${Math.round(w.fogn*100)}%</b><span>Rain days</span><b>${Math.round(w.rain*100)}%</b><span>Years of data</span><b>${w.years}</b></div>`;}
+ else h+=`<p>Climate data not loaded. Indicative fog level: <b>${FOGN[s.fb]}</b>.</p>`;
+ h+=`<div class="mini">Hour-of-day profile: bars = fog-favourable odds, line = temperature, shading = dark (Dec 21)</div><svg id="stMini" style="inline-size:100%;block-size:170px;display:block"></svg>`;
+ const pass=pieces.filter(p=>p.st===i);const byDay=d3.group(pass,p=>p.day);
+ if(byDay.size){h+=`<h4 style="margin-block:10px 4px">When you pass</h4><table><tr><th>Leg</th><th>Time</th><th>Fog</th><th>°C</th></tr>`+[...byDay].map(([d,ps])=>{const m=ps[Math.floor(ps.length/2)];const c=clk(m.tm),f=fogP(i,m.tm),t=tempAt(i,m.tm);return `<tr><td>L${d}</td><td>${c.date.slice(4)} ${c.time}</td><td><span class="pill" style="background:${FOGC[fogCls(f)]}">${Math.round(f*100)}%</span></td><td class="n">${t==null?"–":t.toFixed(0)}</td></tr>`;}).join("")+"</table>";}
+ const d=fcDaily&&fcDaily[i];if(d){const ks=Object.keys(d).filter(x=>x>="2026-12-16"&&x<="2026-12-28");if(ks.length)h+=`<h4 style="margin-block:10px 4px">Live forecast</h4><table><tr><th>Date</th><th>Low</th><th>High</th><th>Rain %</th><th>Min vis.</th></tr>`+ks.map(x=>`<tr><td>${x.slice(5)}</td><td class="n">${d[x].mn.toFixed(0)}°</td><td class="n">${d[x].mx.toFixed(0)}°</td><td class="n">${d[x].pp??"–"}</td><td class="n">${d[x].vis==null?"–":(d[x].vis/1000).toFixed(1)+" km"}</td></tr>`).join("")+"</table>";}
+ h+=`</div>`;el.innerHTML=h;
+ const svgm=d3.select("#stMini"),w0=svgm.node().clientWidth||330,h0=170,m={l:30,r:30,t:8,b:20};
+ const x=d3.scaleBand().domain(d3.range(24)).range([m.l,w0-m.r]).padding(.15),y=d3.scaleLinear().domain([0,1]).range([h0-m.b,m.t]);
+ const sn=sun(s.lat,s.lon,355);
+ svgm.append("rect").attr("x",m.l).attr("width",x(Math.floor(sn.rise))-m.l).attr("y",m.t).attr("height",h0-m.b-m.t).attr("fill","#364fc7").attr("opacity",.12);
+ svgm.append("rect").attr("x",x(Math.ceil(sn.set))).attr("width",w0-m.r-x(Math.ceil(sn.set))).attr("y",m.t).attr("height",h0-m.b-m.t).attr("fill","#364fc7").attr("opacity",.12);
+ const fpv=d3.range(24).map(hh=>w?w.fogP[hh]:((hh>=20||hh<9)?FB[s.fb]:0.02));
+ svgm.selectAll("rect.b").data(fpv).join("rect").attr("class","b").attr("x",(v,hh)=>x(hh)).attr("width",x.bandwidth()).attr("y",v=>y(v||0)).attr("height",v=>y(0)-y(v||0)).attr("fill",v=>FOGC[Math.max(0,fogCls(v))]);
+ svgm.append("g").attr("class","ax").attr("transform",`translate(0,${h0-m.b})`).call(d3.axisBottom(x).tickValues([0,3,6,9,12,15,18,21]).tickFormat(v=>v+"h"));
+ svgm.append("g").attr("class","ax").attr("transform",`translate(${m.l},0)`).call(d3.axisLeft(y).ticks(4).tickFormat(d3.format(".0%")));
+ if(w){const yt=d3.scaleLinear().domain(d3.extent(w.hourT)).nice().range([h0-m.b,m.t]);
+  svgm.append("path").datum(w.hourT).attr("fill","none").attr("stroke","#d6336c").attr("stroke-width",2).attr("d",d3.line().x((v,hh)=>x(hh)+x.bandwidth()/2).y(v=>yt(v)));
+  svgm.append("g").attr("class","ax").attr("transform",`translate(${w0-m.r},0)`).call(d3.axisRight(yt).ticks(4).tickFormat(v=>v+"°"));}
+ const p=proj([s.lon,s.lat]);zoomTo([s.lon-1.2,s.lat-0.9],[s.lon+1.2,s.lat+0.9]);
+}
+
+/* ---------- trip clock ---------- */
+const clock=$("sClock");clock.max=CUM.toFixed(2);let cNow=0,playing=false,lastT=null;
+clock.addEventListener("input",e=>{setClock(+e.target.value,true);});
+$("bPlay").addEventListener("click",()=>{playing=!playing;$("bPlay").textContent=playing?"⏸ Pause":"▶ Play";lastT=null;if(playing){if(cNow>=CUM-0.01)cNow=0;requestAnimationFrame(tick);}});
+function tick(ts){if(!playing)return;if(lastT!=null){cNow+=(ts-lastT)/1000*+$("sSpeed").value;if(cNow>=CUM){cNow=CUM;playing=false;$("bPlay").textContent="▶ Play";}setClock(cNow,true);}lastT=ts;if(playing)requestAnimationFrame(tick);}
+function setClock(c,noSlider){cNow=c;if(!noSlider||true)clock.value=c;placeCar();readout();if(follow)followCar(false);profCursor();}
+function placeCar(){const q=posAt(cNow);const p=proj(q.xy);car.attr("transform",`translate(${p[0]},${p[1]}) scale(${1/k})`);}
+function followCar(anim){const q=posAt(cNow);const p=proj(q.xy);const s=Math.max(k,5);(anim?svg.transition().duration(600):svg).call(zoom.transform,d3.zoomIdentity.translate(W()/2-s*p[0],H()/2-s*p[1]).scale(s));}
+function nearestPlace(xy){let b=null,bd=1e9;for(const id in P){if(!P[id][2])continue;const dx=(P[id][0]-xy[0])*Math.cos(xy[1]*Math.PI/180),dy=P[id][1]-xy[1],d=dx*dx+dy*dy;if(d<bd){bd=d;b=id;}}return{name:P[b][2],km:Math.sqrt(bd)*111};}
+function readout(){const q=posAt(cNow),p=q.p,c=clk(q.abs),si=nearestSt(q.xy),f=fogP(si,q.abs),t=tempAt(si,q.abs),dk=isDark(q.abs,q.xy[0],q.xy[1]);
+ const np=nearestPlace(q.xy),x=dayOfC(cNow);const sn=sun(q.xy[1],q.xy[0],334+c.dnum);const fcH=fcAt(si,q.abs);
+ $("clockLbl").textContent=`${c.date} · ${c.time}`;
+ $("readout").innerHTML=`<b>Leg ${x.d} · ${c.date}, ${c.time}</b> — ${np.km<8?"at":"~"+Math.round(np.km)+" km from"} <b>${esc(np.name)}</b> on <i class="rt" style="background:${colHex[p.type]}"></i>${esc(SM[p.sec].name)}<br>
+ ${dk?"🌙 Dark":"☀️ Daylight"} (sunrise ${fmtH(sn.rise)}, sunset ${fmtH(sn.set)}) · Fog risk <span class="pill" style="background:${FOGC[fogCls(f)]}">${FOGN[fogCls(f)]} · ${Math.round(f*100)}%</span> · 🌡 ${t==null?"n/a":"~"+t.toFixed(0)+" °C"} · plan ${p.avg} km/h${fcH?" · <b>from live forecast</b>":wx?" · from past-December climate":" · offline fallback"}`;}
+function fmtH(h){const hh=Math.floor(h),mm=Math.round((h-hh)*60);return `${hh%12||12}:${pad(mm%60)} ${hh<12?"AM":"PM"}`;}
+
+/* ---------- trip profile chart ---------- */
+const prof=d3.select("#prof");let profX=null,profCur=null;
+function drawProfile(){prof.selectAll("*").remove();const w0=prof.node().clientWidth||900,h0=250,m={l:40,r:44,t:14,b:26};
+ const x=d3.scaleLinear().domain([0,CUM]).range([m.l,w0-m.r]);profX=x;
+ const yT=d3.scaleLinear().domain([-2,34]).range([h0-m.b,m.t]),yF=d3.scaleLinear().domain([0,1]).range([h0-m.b,m.t]);
+ const samp=d3.range(0,CUM,0.1).map(c=>{const q=posAt(c),si=nearestSt(q.xy);return{c,dark:isDark(q.abs,q.xy[0],q.xy[1]),f:fogP(si,q.abs),t:tempAt(si,q.abs),day:q.p.day,vis:visible(q.p)};});
+ // darkness spans
+ let s0=null;samp.forEach((s,i)=>{if(s.dark&&s0==null)s0=s.c;if((!s.dark||i===samp.length-1)&&s0!=null){prof.append("rect").attr("x",x(s0)).attr("width",Math.max(1,x(s.c)-x(s0))).attr("y",m.t).attr("height",h0-m.b-m.t).attr("fill","#364fc7").attr("opacity",.13);s0=null;}});
+ // filtered-out spans
+ samp.forEach(s=>{if(!s.vis)prof.append("rect").attr("x",x(s.c)).attr("width",Math.max(1,x(0.1)-x(0))).attr("y",m.t).attr("height",h0-m.b-m.t).attr("fill","var(--panel)").attr("opacity",.6);});
+ prof.append("path").datum(samp).attr("fill","#ff922b").attr("fill-opacity",.45).attr("d",d3.area().x(s=>x(s.c)).y0(yF(0)).y1(s=>yF(s.f)));
+ if(samp.some(s=>s.t!=null))prof.append("path").datum(samp.filter(s=>s.t!=null)).attr("fill","none").attr("stroke","#d6336c").attr("stroke-width",2).attr("d",d3.line().x(s=>x(s.c)).y(s=>yT(s.t)));
+ travelDays.forEach(dd=>{const mm=dayMeta[dd.d];prof.append("line").attr("x1",x(mm.c0)).attr("x2",x(mm.c0)).attr("y1",m.t).attr("y2",h0-m.b).attr("stroke","var(--border)");
+  prof.append("text").attr("x",x(mm.c0)+4).attr("y",m.t+10).attr("font-size",10.5).attr("fill","var(--muted)").text(`L${dd.d} ${dd.date.slice(5)}`);});
+ const lastOut=travelDays.filter(z=>z.dir==="out").pop(),r=dayMeta[lastOut.d].c1;prof.append("text").attr("x",x(r)+4).attr("y",h0-m.b-6).attr("font-size",10.5).attr("fill","#e03131").text("⟵ Roing Dec 19–24 ⟶");
+ prof.append("g").attr("class","ax").attr("transform",`translate(0,${h0-m.b})`).call(d3.axisBottom(x).ticks(14).tickFormat(v=>v+"h"));
+ prof.append("g").attr("class","ax").attr("transform",`translate(${m.l},0)`).call(d3.axisLeft(yT).ticks(6).tickFormat(v=>v+"°"));
+ prof.append("g").attr("class","ax").attr("transform",`translate(${w0-m.r},0)`).call(d3.axisRight(yF).ticks(5).tickFormat(d3.format(".0%")));
+ prof.append("text").attr("x",m.l).attr("y",10).attr("font-size",10.5).attr("fill","#d6336c").text("— expected °C");
+ prof.append("text").attr("x",m.l+90).attr("y",10).attr("font-size",10.5).attr("fill","#e8590c").text("▇ fog-favourable odds");
+ prof.append("text").attr("x",m.l+215).attr("y",10).attr("font-size",10.5).attr("fill","#364fc7").text("▇ dark");
+ profCur=prof.append("line").attr("y1",m.t).attr("y2",h0-m.b).attr("stroke","var(--ink)").attr("stroke-width",1.5);
+ const ov=prof.append("rect").attr("x",m.l).attr("y",m.t).attr("width",w0-m.l-m.r).attr("height",h0-m.t-m.b).attr("fill","transparent").style("cursor","crosshair");
+ ov.on("mousemove",e=>{const c=Math.max(0,Math.min(CUM,x.invert(d3.pointer(e)[0])));const q=posAt(c),si=nearestSt(q.xy),cc=clk(q.abs),f=fogP(si,q.abs),t=tempAt(si,q.abs);
+   tip(e,`<b>Leg ${q.p.day} · ${cc.date}, ${cc.time}</b><br>near ${esc(nearestPlace(q.xy).name)}<br>Fog <span class="pill" style="background:${FOGC[fogCls(f)]}">${Math.round(f*100)}%</span> · ${t==null?"n/a":t.toFixed(0)+"°C"} · ${isDark(q.abs,q.xy[0],q.xy[1])?"dark":"daylight"}`);})
+  .on("mouseleave",hideTip).on("click",e=>setClock(Math.max(0,Math.min(CUM,x.invert(d3.pointer(e)[0])))));
+ profCursor();}
+function profCursor(){if(profCur&&profX)profCur.attr("x1",profX(cNow)).attr("x2",profX(cNow));}
+
+/* ---------- analytics ---------- */
+function analytics(){const rows=travelDays.map(x=>{const ps=pieces.filter(p=>p.day===x.d&&visible(p));
+  const dark=d3.sum(ps.filter(p=>p.dark),p=>p.dur),fogE=d3.sum(ps,p=>p.dur*fogP(p.st,p.tm)),hi=d3.sum(ps.filter(p=>fogCls(fogP(p.st,p.tm))>=2),p=>p.dur);
+  const ts=ps.map(p=>tempAt(p.st,p.tm)).filter(v=>v!=null);const bySec=d3.rollups(ps,v=>d3.sum(v,p=>p.dur*fogP(p.st,p.tm)),p=>p.sec).sort((a,b)=>b[1]-a[1]);
+  return{x,km:d3.sum(ps,p=>p.km),dur:d3.sum(ps,p=>p.dur),dark,fogE,hi,tmin:ts.length?d3.min(ts):null,tmax:ts.length?d3.max(ts):null,worst:bySec.length&&bySec[0][1]>0.05?SM[bySec[0][0]].name.split(" (")[0]:"—"};});
+ const heat=(v,mx,c)=>`background:color-mix(in srgb, ${c} ${Math.round(Math.min(1,v/mx)*55)}%, transparent)`;
+ let h=`<tr><th>Leg</th><th>Route</th><th>km</th><th>On road</th><th>In dark</th><th>Fog exposure*</th><th>High-risk hrs</th><th>Temp range</th><th>Foggiest stretch</th></tr>`;
+ rows.forEach(r=>{h+=`<tr><td><b>L${r.x.d}</b><br><span class="mini">${r.x.date}</span></td><td>${esc(r.x.title)}</td><td class="n">${Math.round(r.km)}</td><td class="n">${hm(r.dur)}</td>
+  <td class="n" style="${heat(r.dark,10,"#364fc7")}">${hm(r.dark)}</td><td class="n" style="${heat(r.fogE,4,"#e03131")}">${r.fogE.toFixed(1)} h</td><td class="n" style="${heat(r.hi,8,"#ff922b")}">${hm(r.hi)}</td>
+  <td class="n">${r.tmin==null?"–":r.tmin.toFixed(0)+"° → "+r.tmax.toFixed(0)+"°"}</td><td>${esc(r.worst)}</td></tr>`;
+  const dx=$("dx"+r.x.d);if(dx)dx.innerHTML=`🌙 ${hm(r.dark)} in dark · 🌫 ${hm(r.hi)} high fog-risk · 🌡 ${r.tmin==null?"n/a":r.tmin.toFixed(0)+"–"+r.tmax.toFixed(0)+" °C"}`;});
+ const tot=k2=>d3.sum(rows,r=>r[k2]);const tmins=rows.map(r=>r.tmin).filter(v=>v!=null);
+ h+=`<tr><td colspan="2"><b>Total (filtered)</b></td><td class="n"><b>${Math.round(tot("km")).toLocaleString("en-IN")}</b></td><td class="n"><b>${hm(tot("dur"))}</b></td><td class="n"><b>${hm(tot("dark"))}</b></td><td class="n"><b>${tot("fogE").toFixed(1)} h</b></td><td class="n"><b>${hm(tot("hi"))}</b></td><td class="n"><b>${tmins.length?d3.min(tmins).toFixed(0)+"° min":"–"}</b></td><td></td></tr>`;
+ $("tAn").innerHTML=h+`<tr><td colspan="9" class="mini">*Fog exposure = expected hours in fog-favourable air: time on each stretch × the fog odds for that hour and place. High-risk = odds ≥ 25%.</td></tr>`;
+ $("kDark").textContent=hm(tot("dark"));$("kFog").textContent=hm(tot("hi"));$("kCold").textContent=tmins.length?"~"+d3.min(tmins).toFixed(0)+" °C":"n/a";}
+
+/* ---------- station chart ---------- */
+function stationChart(){const g=d3.select("#stc");g.selectAll("*").remove();const w0=g.node().clientWidth||500,h0=300,m={l:36,r:36,t:12,b:70};
+ const x=d3.scaleBand().domain(stations.map(s=>s.id)).range([m.l,w0-m.r]).padding(.2),y=d3.scaleLinear().domain([0,1]).range([h0-m.b,m.t]),yt=d3.scaleLinear().domain([-4,22]).range([h0-m.b,m.t]);
+ const vals=stations.map((s,i)=>({s,i,f:wx&&wx[i]&&wx[i].fogn!=null?wx[i].fogn:FB[s.fb]*1.5,t:wx&&wx[i]?wx[i].tmin:null}));
+ g.selectAll("rect").data(vals).join("rect").attr("x",d=>x(d.s.id)).attr("width",x.bandwidth()).attr("y",d=>y(d.f)).attr("height",d=>y(0)-y(d.f)).attr("fill",d=>FOGC[fogCls(d.f*0.6)]).style("cursor","pointer")
+  .on("mousemove",(e,d)=>tip(e,stationTip(d.i))).on("mouseleave",hideTip).on("click",(e,d)=>showStation(d.i));
+ if(wx){g.selectAll("circle").data(vals.filter(d=>d.t!=null)).join("circle").attr("cx",d=>x(d.s.id)+x.bandwidth()/2).attr("cy",d=>yt(d.t)).attr("r",4.5).attr("fill",d=>tScale(d.t)).attr("stroke","var(--ink)");
+  g.append("path").datum(vals.filter(d=>d.t!=null)).attr("fill","none").attr("stroke","var(--muted)").attr("stroke-dasharray","3 3").attr("d",d3.line().x(d=>x(d.s.id)+x.bandwidth()/2).y(d=>yt(d.t)));
+  g.append("g").attr("class","ax").attr("transform",`translate(${w0-m.r},0)`).call(d3.axisRight(yt).ticks(6).tickFormat(v=>v+"°"));}
+ g.append("g").attr("class","ax").attr("transform",`translate(0,${h0-m.b})`).call(d3.axisBottom(x).tickFormat(id=>stations.find(s=>s.id===id).name)).selectAll("text").attr("transform","rotate(-45)").attr("text-anchor","end").attr("dx","-4").attr("dy","2");
+ g.append("g").attr("class","ax").attr("transform",`translate(${m.l},0)`).call(d3.axisLeft(y).ticks(5).tickFormat(d3.format(".0%")));
+ if(!wx)g.append("text").attr("x",m.l+6).attr("y",m.t+12).attr("font-size",11).attr("fill","var(--muted)").text("Offline fallback: indicative levels only");}
+
+/* ---------- refresh ---------- */
+function refresh(){rp.attr("stroke",pieceColor).attr("stroke-opacity",p=>visible(p)?1:(st.hide?0:0.1)).attr("pointer-events",p=>visible(p)?null:"none");legend();analytics();drawProfile();}
+function refreshAll(){refresh();drawStations();stationChart();readout();}
+
+/* day cards */
+pDays.addEventListener("click",e=>{const el=e.target.closest(".day");if(!el)return;const d=+el.dataset.d,x=days.find(q=>q.d===d);
+ document.querySelectorAll(".day").forEach(q=>q.classList.toggle("sel",q===el));
+ if(x.segs.length){st.days=new Set([d]);syncChips();refresh();const ps=pieces.filter(p=>p.day===d);const xs=ps.flatMap(p=>[p.a[0],p.b[0]]),ys=ps.flatMap(p=>[p.a[1],p.b[1]]);
+  zoomTo([d3.min(xs)-.4,d3.min(ys)-.4],[d3.max(xs)+.4,d3.max(ys)+.4]);setClock(dayMeta[d].c0);}
+ else{zoomTo([95.3,27.8],[96.3,28.45]);}});
+
+/* init */
+place();applyLayers();computeWx();refreshAll();setClock(0);
+window.addEventListener("resize",()=>{drawProfile();stationChart();});
+
+/* ---------- base map ---------- */
+fetch("https://cdn.jsdelivr.net/npm/world-atlas@2.0.2/countries-50m.json").then(r=>r.json()).then(t=>{
+ const feats=topojson.feature(t,t.objects.countries).features;
+ gBase.selectAll("path").data(feats).join("path").attr("d",path).attr("fill",f=>f.id==="356"?"var(--india)":"var(--land)").attr("stroke","var(--border)").attr("stroke-width",.8).attr("vector-effect","non-scaling-stroke");
+ status.textContent="Scroll to zoom · drag to pan · hover anything";
+}).catch(()=>{status.textContent="Base map unavailable offline; route and layers still drawn to scale.";});
+
+/* ---------- weather downloads ---------- */
+const LAT=stations.map(s=>s.lat).join(","),LON=stations.map(s=>s.lon).join(",");
+const ds=$("dataStatus");
+Promise.allSettled([2020,2021,2022,2023,2024,2025].map(y=>fetch(`https://archive-api.open-meteo.com/v1/archive?latitude=${LAT}&longitude=${LON}&start_date=${y}-12-14&end_date=${y}-12-31&hourly=temperature_2m,relative_humidity_2m,wind_speed_10m,precipitation&timezone=Asia%2FKolkata`).then(r=>{if(!r.ok)throw new Error(r.status);return r.json();})))
+.then(res=>{let ok=0;res.forEach(r=>{if(r.status!=="fulfilled")return;ok++;const arr=Array.isArray(r.value)?r.value:[r.value];
+  arr.forEach((loc,i)=>{const hh=loc.hourly;if(!hh)return;for(let j=0;j<hh.time.length;j++){const T0=hh.temperature_2m[j],RH=hh.relative_humidity_2m[j],Wd=hh.wind_speed_10m[j];if(T0==null||RH==null||Wd==null)continue;
+   raw[i].push({date:hh.time[j].slice(0,10),h:+hh.time[j].slice(11,13),T:T0,RH,W:Wd,P:hh.precipitation[j]||0});}});});
+ if(ok){computeWx();refreshAll();ds.innerHTML=`Weather data: <b>${ok} past Decembers loaded</b> (Open-Meteo ERA5). Fog and temperature layers use real climate statistics.`;}
+ else ds.innerHTML="Weather data: <b>could not download</b>, so the indicative offline fog levels are in use and temperatures are not shown.";});
+const daysTo=(TRIP0-Date.now())/864e5;
+if(daysTo<15.5){fetch(`https://api.open-meteo.com/v1/forecast?latitude=${LAT}&longitude=${LON}&hourly=temperature_2m,visibility&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max&forecast_days=16&timezone=Asia%2FKolkata`).then(r=>r.json()).then(js=>{
+  const arr=Array.isArray(js)?js:[js];fc=stations.map(()=>({}));fcDaily=stations.map(()=>({}));
+  arr.forEach((loc,i)=>{const hh=loc.hourly;if(hh)for(let j=0;j<hh.time.length;j++){const dt=hh.time[j];if(!dt.startsWith("2026-12"))continue;const dn=+dt.slice(8,10);if(dn<16||dn>28)continue;const abs=(dn-16)*24+(+dt.slice(11,13));
+     fc[i][abs]={t:hh.temperature_2m[j],vis:hh.visibility?hh.visibility[j]:null};const dd=fcDaily[i][dt.slice(0,10)]=fcDaily[i][dt.slice(0,10)]||{};if(hh.visibility&&hh.visibility[j]!=null)dd.vis=Math.min(dd.vis??1e9,hh.visibility[j]);}
+   const dl=loc.daily;if(dl)dl.time.forEach((t,j)=>{const dd=fcDaily[i][t]=fcDaily[i][t]||{};dd.mn=dl.temperature_2m_min[j];dd.mx=dl.temperature_2m_max[j];dd.pp=dl.precipitation_probability_max[j];});});
+  const n=Object.keys(fc[0]).length;$("kFc").textContent=n?`${Math.round(n/24)} trip days`:"not yet";refreshAll();}).catch(()=>{$("kFc").textContent="unavailable";});}
+else $("kFc").textContent="from ~Dec 1";
+})();
+</script>
+</body>
+</html>
