@@ -7,9 +7,9 @@
 <title>Roing Reunion Road Trip · Analytical Map · Dec 16–27, 2026</title>
 <style>
 :root{--bg:#f3f5f8;--panel:#fff;--ink:#1b2430;--muted:#5d6b7c;--line:#dde3ea;--land:#e9eef2;--india:#fbf7ee;--border:#b8c2cc;--sea:#d7e7f3;--accent:#0b7285;--chip:#eef3f8;
---exp:#7048e8;--nh4:#1971c2;--nh2:#e8590c;--zone:#c92a2a;--hill:#2b8a3e;--pick:#d6336c;--night:#0b7285;--warnc:#f08c00}
+--exp:#7048e8;--nh4:#1971c2;--nh2:#e8590c;--zone:#c92a2a;--hill:#2b8a3e;--pick:#d6336c;--night:#0b7285;--warnc:#f08c00;--outc:#1864ab;--retc:#d9480f}
 @media (prefers-color-scheme: dark){:root{--bg:#11151b;--panel:#1a2129;--ink:#e6edf3;--muted:#9aa8b6;--line:#2c3642;--land:#232b35;--india:#2a2f27;--border:#46515e;--sea:#152230;--accent:#3bc9db;--chip:#232c37;
---exp:#9775fa;--nh4:#4dabf7;--nh2:#ff922b;--zone:#ff6b6b;--hill:#69db7c;--pick:#f06595;--night:#3bc9db;--warnc:#ffc078}}
+--exp:#9775fa;--nh4:#4dabf7;--nh2:#ff922b;--zone:#ff6b6b;--hill:#69db7c;--pick:#f06595;--night:#3bc9db;--warnc:#ffc078;--outc:#74c0fc;--retc:#ffa94d}}
 *{box-sizing:border-box}
 body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--ink);font-size:13px}
 header{padding-block:16px 8px;padding-inline:20px}
@@ -71,9 +71,16 @@ th,td{border-block-end:1px solid var(--line);padding:5px 7px;text-align:start;ve
 th{background:var(--chip);font-weight:600;position:sticky;top:0}
 td.n{text-align:end;white-space:nowrap;font-variant-numeric:tabular-nums}
 .rt{display:inline-block;inline-size:10px;block-size:10px;border-radius:2px;margin-inline-end:5px;vertical-align:middle}
-#tip{position:fixed;pointer-events:none;background:var(--panel);color:var(--ink);border:1px solid var(--border);border-radius:8px;padding:7px 9px;font-size:12px;line-height:1.45;box-shadow:0 4px 14px rgba(0,0,0,.18);max-inline-size:290px;display:none;z-index:9}
+#tip{position:fixed;pointer-events:none;z-index:40!important;background:var(--panel);color:var(--ink);border:1px solid var(--border);border-radius:8px;padding:7px 9px;font-size:12px;line-height:1.45;box-shadow:0 4px 14px rgba(0,0,0,.18);max-inline-size:min(290px,calc(100vw - 16px));display:none}
 .lbl{paint-order:stroke;stroke:var(--panel);stroke-linejoin:round;fill:var(--ink);font-weight:600;pointer-events:none}
 .flbl{font-weight:400;fill:var(--muted)}
+.tbox rect{fill:var(--panel);stroke:var(--border);stroke-width:1}
+.tbox text{font-size:11px;fill:var(--ink)}
+.tbox .tn{font-weight:700}.tbox .to{fill:var(--outc);font-weight:600}.tbox .tr{fill:var(--retc);font-weight:600}
+.mk text{paint-order:stroke;stroke:var(--panel);stroke-width:3px;stroke-linejoin:round;font-size:11px;font-weight:600;fill:var(--ink)}
+.mk .mid{font-size:12px;font-weight:700}
+#tWhen td.o{color:var(--outc);font-weight:600}#tWhen td.r{color:var(--retc);font-weight:600}
+#tWhen tr{cursor:pointer}#tWhen tr:hover td{background:var(--chip)}
 .ctry{fill:var(--muted);font-style:italic;font-weight:400}
 .vlbl{font-weight:700}
 .ax text{fill:var(--muted);font-size:10.5px}.ax path,.ax line{stroke:var(--border)}
@@ -83,17 +90,73 @@ footer{padding-inline:20px;padding-block-end:22px;font-size:11.5px;color:var(--m
 .st-h h3{margin:0 0 4px;font-size:15px}
 .kv{display:grid;grid-template-columns:1fr auto;gap:3px 10px;margin-block:8px}
 .kv span{color:var(--muted)}
+.grid>*{min-inline-size:0}
+.sheethead,.mob{display:none}
+#sheetBg{display:none}
+/* ---------- phones & small tablets ---------- */
+@media (max-width:800px){
+ header{padding-block:12px 6px;padding-inline:12px}
+ h1{font-size:17px;line-height:1.3}
+ .sub{font-size:12px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;cursor:pointer}
+ .sub.open{display:block}
+ .kpis{flex-wrap:nowrap;overflow-x:auto;padding-inline:12px;scroll-snap-type:x mandatory;scrollbar-width:none}
+ .kpis::-webkit-scrollbar{display:none}
+ .kpi{flex:0 0 auto;min-inline-size:118px;scroll-snap-align:start;padding-inline:10px}
+ .kpi b{font-size:15px}
+ .grid,.row{padding-inline:8px;gap:8px;padding-block-end:8px}
+ .grid{grid-template-columns:1fr}
+ .grid>.card:nth-child(2){order:1}.grid>.right{order:2}
+ .mapbar{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding:6px}
+ .mapbar::-webkit-scrollbar{display:none}
+ .mapbar button{flex:0 0 auto}
+ #status{display:none}
+ .mob{display:inline-flex;align-items:center;gap:4px}
+ #map{block-size:58vh;block-size:clamp(320px,58svh,560px)}
+ .clock{grid-template-columns:auto auto 1fr;padding:6px 8px}
+ #clockLbl{grid-column:1/-1}
+ #readout{font-size:12px;padding:8px 10px}
+ .legend{gap:6px 10px;padding:6px 10px}
+ .pane{max-block-size:none}
+ .tabs button{font-size:12px;padding-inline:4px}
+ .notes{padding:10px 12px}
+ .notes h3{font-size:13.5px}
+ .notes h3 .mini{display:block;margin-block-start:2px}
+ #prof{block-size:210px!important}
+ #stc{block-size:260px!important}
+ table{font-size:11.5px}
+ footer{padding-inline:12px}
+ .tbox text{font-size:10.5px}
+ /* filters become a bottom sheet */
+ .ctl{position:fixed;inset-inline:0;inset-block-end:0;z-index:30;max-block-size:72vh;max-block-size:72svh;border-radius:16px 16px 0 0;
+      transform:translateY(105%);transition:transform .25s ease,visibility 0s linear .25s;box-shadow:0 -10px 30px rgba(0,0,0,.28);padding-block:0 calc(14px + env(safe-area-inset-bottom));visibility:hidden}
+ .ctl.open{transform:none;visibility:visible;transition:transform .25s ease,visibility 0s}
+ .sheethead{display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:2;background:var(--panel);padding-block:10px 8px;margin-inline:-12px;padding-inline:12px;border-block-end:1px solid var(--line)}
+ .sheethead::before{content:"";position:absolute;inset-block-start:4px;inset-inline-start:50%;inline-size:40px;block-size:4px;border-radius:2px;background:var(--border);transform:translateX(-50%)}
+ .sheethead b{font-size:14px}
+ #sheetBg.on{display:block;position:fixed;inset:0;z-index:29;background:rgba(0,0,0,.18)}
+}
+@media (pointer:coarse){
+ .chip{padding-block:6px;padding-inline:11px;font-size:12.5px}
+ .chips{gap:6px}
+ button{min-block-size:36px}
+ .chk{min-block-size:34px}
+ .chk input{inline-size:18px;block-size:18px}
+ select{min-block-size:38px;font-size:16px}
+ input[type=range]{block-size:30px}
+ .day{padding-block:12px}
+ #tWhen td{padding-block:8px}
+}
 </style>
 </head>
 <body>
 <header>
 <h1>Hyderabad → Roing JNV Reunion · Analytical Route Map</h1>
-<div class="sub">Front-loaded plan · leave Wed Dec 16, 10 PM · Anil (Nagpur), Manish (Prayagraj), Raju (Siliguri) · hotel night in Guwahati · Roing Sat Dec 19 evening · home Sun Dec 27 · Layers for road type, speed, darkness, fog risk and temperature, worked out for the hour you pass each place · Filter by driving leg, road type and direction · Fog model you can adjust</div>
+<div class="sub" id="sub">Front-loaded plan · leave Wed Dec 16, 10 PM · Anil (Nagpur), Manish (Prayagraj), Raju (Siliguri) · hotel night in Guwahati · Roing Sat Dec 19 evening · home Sun Dec 27 · Layers for road type, speed, darkness, fog risk and temperature, worked out for the hour you pass each place · Filter by driving leg, road type and direction · Fog model you can adjust</div>
 </header>
 <div class="kpis">
  <div class="kpi"><b>~3,008 km</b><span>one way</span></div>
  <div class="kpi"><b>~6,166 km</b><span>round trip incl. local</span></div>
- <div class="kpi"><b>~474 L · ₹45,100</b><span>diesel at 13 km/L, ₹95/L</span></div>
+ <div class="kpi"><b>Sat Dec 19, 7:47 PM</b><span>reach Roing · home Sun Dec 27, 6:38 PM</span></div>
  <div class="kpi"><b id="kDark">–</b><span>hours driving in the dark</span></div>
  <div class="kpi"><b id="kFog">–</b><span>hours in high fog-risk conditions</span></div>
  <div class="kpi"><b id="kCold">–</b><span>coldest temperature expected on the road</span></div>
@@ -101,12 +164,14 @@ footer{padding-inline:20px;padding-block-end:22px;font-size:11.5px;color:var(--m
 </div>
 
 <div class="grid">
- <div class="card ctl" id="ctl">
+ <div class="card ctl" id="ctl" role="dialog" aria-label="Filters and layers">
+  <div class="sheethead"><b>Filters &amp; layers</b><button id="bSheetX" type="button">Done</button></div>
   <h4>Colour route by</h4>
   <select id="cMode">
    <option value="type">Road type</option>
    <option value="speed">Planning speed (km/h)</option>
    <option value="day">Driving leg</option>
+   <option value="date">Calendar date (when you pass)</option>
    <option value="dark">Daylight vs dark when you pass</option>
    <option value="fog" selected>Fog risk when you pass</option>
    <option value="temp">Expected temperature when you pass</option>
@@ -140,6 +205,7 @@ footer{padding-inline:20px;padding-block-end:22px;font-size:11.5px;color:var(--m
 
  <div class="card">
   <div class="mapbar">
+   <button id="bFilt" class="mob" type="button">⚙ Filters</button>
    <button id="bAll" type="button">Whole trip</button>
    <button id="bUp" type="button">MP–UP–Bihar</button>
    <button id="bNe" type="button">Assam–Arunachal</button>
@@ -158,8 +224,9 @@ footer{padding-inline:20px;padding-block-end:22px;font-size:11.5px;color:var(--m
  </div>
 
  <div class="card right">
-  <div class="tabs"><button class="on" data-p="pDays" type="button">Leg plan</button><button data-p="pStation" type="button">Station</button><button data-p="pAbout" type="button">Data</button></div>
+  <div class="tabs"><button class="on" data-p="pDays" type="button">Leg plan</button><button data-p="pWhen" type="button">When &amp; where</button><button data-p="pStation" type="button">Station</button><button data-p="pAbout" type="button">Data</button></div>
   <div class="pane on" id="pDays"></div>
+  <div class="pane" id="pWhen"><p class="mini" style="padding:8px 10px 0">Every town on the route with the date and time you reach it (→ outbound, ← return). A range means you stop there. Click a row to jump the trip clock and zoom in.</p><table id="tWhen"></table></div>
   <div class="pane" id="pStation"><div class="st-h mini">Click a weather station (round marker with a value) on the map or a bar in the station chart.</div></div>
   <div class="pane notes" id="pAbout">
    <h3>Where the weather layers come from</h3>
@@ -169,6 +236,7 @@ footer{padding-inline:20px;padding-block-end:22px;font-size:11.5px;color:var(--m
     <li><b>Fog-belt zones:</b> Indicative outlines drawn from published fog climatology. IMD research finds fog over the Indo-Gangetic plains on <b>7–10 days in December</b> on average, and satellite studies show the highest frequency in the Terai along the India–Nepal border. Assam's Brahmaputra valley also gets river and radiation fog.</li>
     <li><b>Offline fallback:</b> If the weather download fails, the fog layer uses these zone levels at night only and the temperature layer is left blank, not guessed.</li>
     <li><b>Timing:</b> When you pass each point comes from the leg plan: start time, planning speed by road type, breaks spread evenly, the pickup/drop stops shown in each leg, and 10–15% slower driving between 10 PM and 6 AM.</li>
+    <li><b>Date &amp; time layers:</b> Town boxes show the date and time you reach each place (→ outbound, ← return; a range means a stop). Diamonds mark midnight, where the calendar date changes while you are driving; 🌅/🌇 mark sunrise and sunset on the road. Boxes that would overlap are hidden until you zoom in. The full list is in the "When &amp; where" tab.</li>
     <li><b>Darkness:</b> Sunrise and sunset are calculated for each point's latitude, longitude and date.</li>
    </ul>
    <p class="mini">Treat this as a planning aid, not a forecast. Check the IMD fog bulletin and a live map each morning.</p>
@@ -193,6 +261,7 @@ footer{padding-inline:20px;padding-block-end:22px;font-size:11.5px;color:var(--m
 
 <footer>Distances come from public route planners (±10%). Times use planning speeds and breaks, and fog, roadworks or delays can add 1–3 hrs to a day. The weather layers are statistics from past Decembers, plus the forecast once in range; they are not a prediction for a given night. Navigate with a live map on the day and check the IMD fog bulletin each morning.</footer>
 <div id="tip"></div>
+<div id="sheetBg"></div>
 
 <script src="https://cdn.jsdelivr.net/npm/d3@7.8.5/dist/d3.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js"></script>
@@ -228,6 +297,10 @@ document.querySelectorAll(".tabs button").forEach(b=>b.addEventListener("click",
 function openTab(p){document.querySelectorAll(".tabs button").forEach(x=>x.classList.toggle("on",x.dataset.p===p));document.querySelectorAll(".pane").forEach(x=>x.classList.toggle("on",x.id===p));}
 
 const status=$("status");
+let lastPtr=matchMedia("(pointer:coarse)").matches?"touch":"mouse";
+document.addEventListener("pointerdown",e=>{lastPtr=e.pointerType||"mouse";if(lastPtr!=="mouse")$("tip").style.display="none";},true);
+window.addEventListener("scroll",()=>{if(lastPtr!=="mouse")$("tip").style.display="none";},{passive:true});
+const isMob=()=>matchMedia("(max-width:800px)").matches,touchUI=matchMedia("(pointer:coarse)").matches;
 if(typeof d3==="undefined"){status.textContent="Map library could not load (offline?). The day plan and tables still work.";return;}
 
 /* ---------- time & sun ---------- */
@@ -244,7 +317,7 @@ function isDark(absH,lon,lat){const c=clk(absH);const s=sun(lat,lon,334+c.dnum);
 
 /* ---------- build the timed track ---------- */
 const travelDays=days.filter(x=>x.segs.length);
-const pieces=[],dayMeta={};let cum=0;
+const pieces=[],dayMeta={},passes=[];let cum=0;
 function densify(cs){const out=[cs[0]];for(let i=1;i<cs.length;i++){const a=cs[i-1],b=cs[i];const km=d3.geoDistance(a,b)*6371;const n=Math.max(1,Math.ceil(km/12));const f=d3.geoInterpolate(a,b);for(let j=1;j<=n;j++)out.push(f(j/n));}return out;}
 travelDays.forEach(x=>{
  const dh=x.segs.reduce((a,id)=>a+SM[id].km/SM[id].avg,0),scale=(dh+x.breaks+(x.slow||0))/dh;
@@ -257,6 +330,7 @@ travelDays.forEach(x=>{
   const cs=densify(ids.map(k=>[P[k][0],P[k][1]]));
   const L=[];let tot=0;for(let j=1;j<cs.length;j++){const l=d3.geoDistance(cs[j-1],cs[j]);L.push(l);tot+=l;}
   const dur=s.km/s.avg*scale;let acc=0;
+  {let a2=0;ids.forEach((pid,j)=>{if(j>0)a2+=d3.geoDistance(P[ids[j-1]],P[pid]);passes.push({id:pid,day:x.d,dir:x.dir,t:abs+dur*a2/tot,c:cum+dur*a2/tot});});}
   for(let j=1;j<cs.length;j++){const f0=acc/tot;acc+=L[j-1];const f1=acc/tot;
    pieces.push({day:x.d,dir:x.dir,sec:id,type:s.type,avg:s.avg,a:cs[j-1],b:cs[j],t0:abs+dur*f0,t1:abs+dur*f1,c0:cum+dur*f0,c1:cum+dur*f1,km:s.km*L[j-1]/tot});}
   abs+=dur;cum+=dur;prev=ids[ids.length-1];
@@ -266,6 +340,10 @@ travelDays.forEach(x=>{
 });
 const CUM=cum;
 pieces.forEach(p=>{p.m=[(p.a[0]+p.b[0])/2,(p.a[1]+p.b[1])/2];p.tm=(p.t0+p.t1)/2;p.dur=p.t1-p.t0;p.st=nearestSt(p.m);p.dark=isDark(p.tm,p.m[0],p.m[1]);});
+const marks=[];
+pieces.forEach((p,i)=>{for(let h=Math.floor(p.t0/3)*3+3;h<p.t1;h+=3){const f=(h-p.t0)/(p.t1-p.t0);marks.push({kind:h%24===0?"mid":"tick",p,f,t:h,c:p.c0+f*(p.c1-p.c0)});}
+ const q=pieces[i+1];if(q&&q.day===p.day&&q.dark!==p.dark)marks.push({kind:p.dark?"rise":"set",p,f:1,t:p.t1,c:p.c1});});
+marks.forEach(m=>{m.xy=[m.p.a[0]+(m.p.b[0]-m.p.a[0])*m.f,m.p.a[1]+(m.p.b[1]-m.p.a[1])*m.f];});
 function nearestSt(m){let bi=0,bd=1e9;stations.forEach((s,i)=>{const dx=(s.lon-m[0])*Math.cos(m[1]*Math.PI/180),dy=s.lat-m[1],d=dx*dx+dy*dy;if(d<bd){bd=d;bi=i;}});return bi;}
 function dayOfC(c){for(const x of travelDays){const m=dayMeta[x.d];if(c<=m.c1+1e-9)return x;}return travelDays[travelDays.length-1];}
 function posAt(c){let lo=0,hi=pieces.length-1;if(c<=pieces[0].c0)return{p:pieces[0],xy:pieces[0].a,abs:pieces[0].t0};
@@ -301,11 +379,14 @@ const FOGC=["#51cf66","#fcc419","#ff922b","#e03131"],FOGN=["Low","Moderate","Hig
 const tScale=d3.scaleSequential(d3.interpolateTurbo).domain([0,32]);
 const spScale=d3.scaleSequential(d3.interpolateRdYlGn).domain([35,75]);
 const dayCol=d3.scaleOrdinal(d3.schemeTableau10).domain(travelDays.map(x=>x.d));
+const dateKeys=[...new Set(pieces.map(p=>clk(p.tm).key))].sort();
+const dateName=k2=>{const p=pieces.find(q=>clk(q.tm).key===k2);return clk(p.tm).date;};
+const dateCol=d3.scaleOrdinal(["#1971c2","#e8590c","#2f9e44","#ae3ec9","#f08c00","#0c8599","#e03131","#5c940d","#6741d9","#c2255c"]).domain(dateKeys);
 
 /* ---------- filters & layers state ---------- */
 const st={mode:"fog",dir:"all",days:new Set(travelDays.map(x=>x.d)),types:new Set(Object.keys(T)),risk:0,hide:false,metric:"tmin",
- L:{route:true,zones:true,stations:true,vals:true,stops:true,food:false,caution:true,labels:true,car:true,grat:false}};
-const layerDefs=[["route","Route"],["zones","Fog-belt zones"],["stations","Weather stations"],["vals","Station value labels"],["stops","Night stays & pickups"],["food","Food / fuel stops"],["caution","Caution & ILP gate"],["labels","Place labels"],["car","Car (trip clock)"],["grat","Lat/long grid"]];
+ L:{route:true,zones:true,stations:true,vals:true,stops:true,food:false,caution:true,labels:true,car:true,grat:false,times:true,midnight:true,sun:true,ticks:false}};
+const layerDefs=[["route","Route"],["zones","Fog-belt zones"],["stations","Weather stations"],["vals","Station value labels"],["stops","Night stays & pickups"],["food","Food / fuel stops"],["caution","Caution & ILP gate"],["times","Date & time you reach each town"],["midnight","New-day (midnight) markers"],["sun","Sunrise / sunset on the road"],["ticks","Clock ticks every 3 hrs"],["labels","Place labels"],["car","Car (trip clock)"],["grat","Lat/long grid"]];
 $("cLayers").innerHTML=layerDefs.map(([k,l])=>`<label class="chk"><input type="checkbox" data-l="${k}" ${st.L[k]?"checked":""}> ${l}</label>`).join("");
 $("cLayers").addEventListener("change",e=>{const k=e.target.dataset.l;if(k){st.L[k]=e.target.checked;applyLayers();}});
 $("cDays").innerHTML=travelDays.map(x=>`<span class="chip on" data-d="${x.d}" title="${esc(x.title)}">L${x.d} ${x.date.slice(5)}</span>`).join("");
@@ -329,21 +410,21 @@ const proj=d3.geoMercator();
 proj.fitExtent([[16,16],[W()-16,H()-16]],{type:"Feature",geometry:{type:"MultiPoint",coordinates:[[76.6,16.6],[97.0,29.0]]}});
 const path=d3.geoPath(proj);
 const root=svg.append("g");
-const gBase=root.append("g"),gZone=root.append("g"),gGrat=root.append("g"),gRoute=root.append("g"),gSt=root.append("g"),gFood=root.append("g"),gStops=root.append("g"),gLbl=root.append("g"),gCar=root.append("g");
+const gBase=root.append("g"),gZone=root.append("g"),gGrat=root.append("g"),gRoute=root.append("g"),gMk=root.append("g"),gSt=root.append("g"),gFood=root.append("g"),gStops=root.append("g"),gLbl=root.append("g"),gTime=root.append("g"),gCar=root.append("g");
 gGrat.append("path").datum(d3.geoGraticule().step([2,2])()).attr("d",path).attr("fill","none").attr("stroke","var(--border)").attr("stroke-opacity",.5).attr("vector-effect","non-scaling-stroke");
 zones.forEach(z=>{let r=z.poly.concat([z.poly[0]]);if(d3.geoArea({type:"Polygon",coordinates:[r]})>2*Math.PI)r=r.slice().reverse();z.ring=r;});
 const zp=gZone.selectAll("path").data(zones).join("path").attr("d",z=>path({type:"Polygon",coordinates:[z.ring]}))
  .attr("fill",z=>FOGC[z.lvl]).attr("fill-opacity",z=>z.lvl?0.22:0.12).attr("stroke",z=>FOGC[z.lvl]).attr("stroke-opacity",.7).attr("stroke-dasharray","4 3").attr("vector-effect","non-scaling-stroke");
 zp.on("mousemove",(e,z)=>tip(e,`<b>${esc(z.name)}</b><br>Indicative fog belt: <span class="pill" style="background:${FOGC[z.lvl]}">${FOGN[z.lvl]}</span>`)).on("mouseleave",hideTip);
 let k=1;
-const rp=gRoute.selectAll("path").data(pieces).join("path").attr("fill","none").attr("stroke-linecap","round").attr("stroke-width",4.5).attr("vector-effect","non-scaling-stroke").style("cursor","pointer");
+const rp=gRoute.selectAll("path").data(pieces).join("path").attr("fill","none").attr("stroke-linecap","round").attr("stroke-width",touchUI?6.5:4.5).attr("vector-effect","non-scaling-stroke").style("cursor","pointer");
 rp.on("mousemove",(e,p)=>tip(e,pieceHtml(p))).on("mouseleave",hideTip).on("click",(e,p)=>{setClock(p.c0+(p.c1-p.c0)/2);});
 function pieceD(p){const a=proj(p.a),b=proj(p.b);let dx=b[0]-a[0],dy=b[1]-a[1];const L=Math.hypot(dx,dy)||1;const o=(p.dir==="out"?-1:1)*2.6/k;const nx=-dy/L*o,ny=dx/L*o;return `M${a[0]+nx},${a[1]+ny}L${b[0]+nx},${b[1]+ny}`;}
 function pieceHtml(p){const c=clk(p.tm),f=fogP(p.st,p.tm),t=tempAt(p.st,p.tm),fcH=fcAt(p.st,p.tm);
  return `<b>Leg ${p.day} · ${esc(SM[p.sec].name)}</b><br>${c.date}, ~${c.time} · ${p.dir==="out"?"outbound":"return"}<br><i class="rt" style="background:${colHex[p.type]}"></i>${esc(T[p.type].label)} · plan ${p.avg} km/h<br>${p.dark?"🌙 Dark":"☀️ Daylight"} · Fog risk <span class="pill" style="background:${FOGC[fogCls(f)]}">${FOGN[fogCls(f)]} ${Math.round(f*100)}%</span><br>🌡 ${t==null?"n/a":t.toFixed(0)+"°C"} · nearest station ${esc(stations[p.st].name)}${fcH?" · <b>forecast</b>":""}`;}
 function visible(p){if(!st.days.has(p.day)||!st.types.has(p.type))return false;if(st.dir!=="all"&&p.dir!==st.dir)return false;
  if(st.risk===9)return p.dark;if(st.risk>0)return fogCls(fogP(p.st,p.tm))>=st.risk;return true;}
-function pieceColor(p){switch(st.mode){case"type":return colHex[p.type];case"speed":return spScale(p.avg);case"day":return dayCol(p.day);case"dark":return p.dark?"#364fc7":"#fab005";
+function pieceColor(p){switch(st.mode){case"type":return colHex[p.type];case"speed":return spScale(p.avg);case"day":return dayCol(p.day);case"date":return dateCol(clk(p.tm).key);case"dark":return p.dark?"#364fc7":"#fab005";
  case"fog":return FOGC[Math.max(0,fogCls(fogP(p.st,p.tm)))];case"temp":{const t=tempAt(p.st,p.tm);return t==null?"#adb5bd":tScale(t);}}}
 // stops & food & labels
 const sc={home:"#212529",pick:"var(--pick)",pickn:"var(--pick)",night:"var(--night)",dest:"#e03131",warn:"var(--warnc)",check:"#495057",opt:"var(--hill)"};
@@ -372,21 +453,78 @@ const car=gCar.append("g");car.append("circle").attr("r",11).attr("fill","#21252
 car.append("circle").attr("r",6.5).attr("fill","#fff").attr("stroke","#212529").attr("stroke-width",3).attr("vector-effect","non-scaling-stroke");
 car.append("text").attr("y",-12).attr("text-anchor","middle").attr("font-size",16).text("🚙");
 
+// date & time layers
+const fmtT=t=>{const c=clk(t);return `${c.date.slice(0,3)} ${c.dnum}, ${c.time}`;};
+const hr12=t=>{const c=clk(t);return `${c.date.slice(0,3)} ${c.h%12||12} ${c.h<12?"AM":"PM"}`;};
+const mk=gMk.selectAll("g.mk").data(marks).join("g").attr("class","mk").style("cursor","pointer");
+mk.each(function(m){const g=d3.select(this);
+ if(m.kind==="mid"){g.append("rect").attr("x",-6).attr("y",-6).attr("width",12).attr("height",12).attr("transform","rotate(45)").attr("fill","#212529").attr("stroke","#fff").attr("stroke-width",1.5);
+  g.append("text").attr("class","mid").attr("x",10).attr("y",-8).text(`▶ ${clk(m.t+0.01).date} begins`);}
+ else if(m.kind==="tick"){g.append("circle").attr("r",3.2).attr("fill","#fff").attr("stroke","#212529").attr("stroke-width",1.5);g.append("text").attr("x",6).attr("y",-5).text(hr12(m.t));}
+ else{g.append("text").attr("text-anchor","middle").attr("y",5).attr("font-size",15).style("stroke-width","0").text(m.kind==="rise"?"🌅":"🌇");
+  g.append("text").attr("class","sl2").attr("x",10).attr("y",4).text(`${m.kind==="rise"?"Sunrise":"Sunset"} ${clk(m.t).time}`);}});
+mk.on("mousemove",(e,m)=>{const np=nearestPlace(m.xy);tip(e,`<b>${m.kind==="mid"?"Midnight — new day: "+clk(m.t+0.01).date:m.kind==="tick"?fmtT(m.t):(m.kind==="rise"?"Sunrise":"Sunset")+" on the road, "+fmtT(m.t)}</b><br>Leg ${m.p.day} · ${np.km<8?"at":"~"+Math.round(np.km)+" km from"} ${esc(np.name)}<br>${m.p.dir==="out"?"outbound":"return"}`);})
+ .on("mouseleave",hideTip).on("click",(e,m)=>setClock(m.c));
+// one box per town: outbound and return times
+const tName={jrb:"Guwahati (Jorabat)",kosi:"Kosi bridge"};
+const tPri=["hyd","roi","ngp","pry","sil","jrb","tin","muz","bng","jbp","gzp","pur","rew","vns","chp","ngn","jrt","dib","adb","seo","kmr","nml","lkd","ktn","mhr","dbg","kosi","kis","jkb","koh","bok","svs"];
+const tIds=[...new Set(passes.map(q=>q.id))].filter(id=>P[id][2]&&id!=="ghy").sort((a,b)=>{const ia=tPri.indexOf(a),ib=tPri.indexOf(b);return (ia<0?99:ia)-(ib<0?99:ib);});
+function passInfo(id,dir){const ev=passes.filter(q=>q.id===id&&q.dir===dir&&st.days.has(q.day));if(!ev.length)return null;
+ const a=d3.min(ev,q=>q.t),b=d3.max(ev,q=>q.t),ca=clk(a),cb=clk(b);const c=ev.find(q=>q.t===a).c;
+ let txt;if(b-a<0.08)txt=fmtT(a);else if(ca.dnum===cb.dnum)txt=`${fmtT(a)} → ${cb.time}`;else txt=`${fmtT(a)} → ${fmtT(b)}`;
+ return{a,b,txt,c,first:passes.filter(q=>q.dir===dir)[0].id===id,last:passes.filter(q=>q.dir===dir).slice(-1)[0].id===id};}
+const tb=gTime.selectAll("g.tbox").data(tIds).join("g").attr("class","tbox").style("cursor","pointer");
+tb.append("rect").attr("rx",5);tb.append("line").attr("class","ld").attr("stroke","var(--muted)").attr("stroke-width",1);tb.append("text");
+let tShown=new Set();
+function timeBoxes(){if(!st.L.times){gTime.attr("display","none");tShown=new Set();return;}gTime.attr("display",null);
+ tb.each(function(id){const g=d3.select(this),o=st.dir!=="ret"?passInfo(id,"out"):null,r=st.dir!=="out"?passInfo(id,"ret"):null;const t=g.select("text");t.selectAll("*").remove();
+  this.__n=0;if(!o&&!r){g.attr("display","none");return;}g.attr("display",null);
+  t.append("tspan").attr("class","tn").attr("x",0).attr("dy",0).text(tName[id]||P[id][2]);
+  if(o)t.append("tspan").attr("class","to").attr("x",0).attr("dy",14).text(`→ ${o.first?"leave ":o.last?"arrive ":""}${o.txt}`);
+  if(r)t.append("tspan").attr("class","tr").attr("x",0).attr("dy",14).text(`← ${r.first?"leave ":r.last?"arrive ":""}${r.txt}`);
+  let bb;try{bb=t.node().getBBox();}catch(e){bb=null;}
+  const lines=1+(o?1:0)+(r?1:0),maxc=Math.max((tName[id]||P[id][2]).length,o?o.txt.length+9:0,r?r.txt.length+9:0);
+  this.__w=(bb&&bb.width>0?bb.width:maxc*6.2)+12;this.__h=lines*14+8;this.__n=lines;
+  g.select("rect").attr("width",this.__w).attr("height",this.__h);});
+ place();}
+function placeTimes(){tShown=new Set();if(!st.L.times)return;const boxes=[];
+ const hit=(a)=>boxes.some(b=>a[0]<b[2]&&a[2]>b[0]&&a[1]<b[3]&&a[3]>b[1]);
+ // keep clear of the stop markers themselves
+ mainStops.forEach(s2=>{const p=proj(P[s2.id]);boxes.push([p[0]*k-8,p[1]*k-8,p[0]*k+8,p[1]*k+8]);});
+ const cand=[[14,-10],[14,8],[-14,-10],[-14,8],[0,-28],[0,26]];
+ tb.each(function(id){const g=d3.select(this);if(!this.__n){g.attr("display","none");return;}
+  const p=proj(P[id]),sx=p[0]*k,sy=p[1]*k,w=this.__w,h=this.__h;let ok=null;
+  for(const [dx,dy] of cand){const x0=dx>=0?(dx===0?sx-w/2:sx+dx):sx+dx-w,y0=dy>=0?sy+dy:sy+dy-h+ (dy===-10?10:0);const bx=[x0,y0,x0+w,y0+h];if(!hit(bx)){ok={bx,dx,dy};break;}}
+  if(!ok){g.attr("display","none");return;}
+  boxes.push(ok.bx);tShown.add(id);g.attr("display",null).attr("transform",`translate(${p[0]},${p[1]}) scale(${1/k})`);
+  const lx=ok.bx[0]-sx,ly=ok.bx[1]-sy;g.select("rect").attr("x",lx).attr("y",ly);g.select("text").attr("transform",`translate(${lx+6},${ly+15})`);
+  const ex=Math.max(lx,Math.min(0,lx+w)),ey=Math.max(ly,Math.min(0,ly+h));g.select("line.ld").attr("x1",0).attr("y1",0).attr("x2",ex).attr("y2",ey);});
+ lb.attr("display",function(s2){const cur=d3.select(this).attr("display");const key=s2.id==="ghy"?"jrb":s2.id;return tShown.has(key)?"none":cur;});}
+tb.on("mousemove",(e,id)=>{const o=passInfo(id,"out"),r=passInfo(id,"ret");tip(e,`<b>${esc(tName[id]||P[id][2])}</b>${o?`<br>→ Outbound: ${esc(o.txt)}`:""}${r?`<br>← Return: ${esc(r.txt)}`:""}<br><span class="mini">Click to jump the trip clock here</span>`);})
+ .on("mouseleave",hideTip).on("click",(e,id)=>{const o=passInfo(id,st.dir==="ret"?"ret":"out")||passInfo(id,"ret");if(o)setClock(o.c);});
+function markVis(){mk.attr("display",m=>{if(!visible(m.p))return"none";if(m.kind==="mid")return st.L.midnight?null:"none";if(m.kind==="tick")return st.L.ticks?null:"none";return st.L.sun?null:"none";});
+ mk.selectAll("text").attr("display",function(){const m=d3.select(this.parentNode).datum();if(m.kind==="tick")return k>=2.2?null:"none";if(m.kind!=="mid"&&this.getAttribute("class")==="sl2")return k>=2?null:"none";return null;});}
+function whenTable(){const rows=[...new Set(passes.map(q=>q.id))].filter(id=>P[id][2]&&id!=="ghy");
+ $("tWhen").innerHTML="<tr><th>Town</th><th>→ Outbound</th><th>← Return</th></tr>"+rows.map(id=>{const o=passInfo(id,"out"),r=passInfo(id,"ret");
+  return `<tr data-id="${id}"><td><b>${esc(tName[id]||P[id][2])}</b></td><td class="o">${o?esc(o.txt):"—"}</td><td class="r">${r?esc(r.txt):"—"}</td></tr>`;}).join("");}
+$("tWhen").addEventListener("click",e=>{const tr=e.target.closest("tr[data-id]");if(!tr)return;const id=tr.dataset.id;const o=passInfo(id,st.dir==="ret"?"ret":"out")||passInfo(id,"ret");
+ if(o)setClock(o.c);const p=P[id];zoomTo([p[0]-1.2,p[1]-0.8],[p[0]+1.2,p[1]+0.8]);if(isMob())$("map").scrollIntoView({behavior:"smooth",block:"center"});});
 function place(){
  rp.attr("d",pieceD);
  const tr=(id,sc2)=>{const p=proj(P[id]);return `translate(${p[0]},${p[1]}) scale(${1/k})`;};
  sMain.attr("transform",d=>tr(d.id));sCau.attr("transform",d=>tr(d.id));fd.attr("transform",i=>tr(i));
  sg.attr("transform",s=>{const p=proj([s.lon,s.lat]);return `translate(${p[0]+14/k},${p[1]+12/k}) scale(${1/k})`;});
  sv.attr("x",s=>proj([s.lon,s.lat])[0]+14/k).attr("y",s=>proj([s.lon,s.lat])[1]+30/k).attr("font-size",11/k).attr("stroke-width",3/k);
- lb.attr("x",s=>proj(P[s.id])[0]+(lblOff[s.id]||[10,4])[0]/k).attr("y",s=>proj(P[s.id])[1]+(lblOff[s.id]||[10,4])[1]/k).attr("font-size",13/k).attr("stroke-width",3/k)
+ lb.attr("x",s=>proj(P[s.id])[0]+(lblOff[s.id]||[10,4])[0]/k).attr("y",s=>proj(P[s.id])[1]+(lblOff[s.id]||[10,4])[1]/k).attr("font-size",(W()<600?11.5:13)/k).attr("stroke-width",3/k)
    .attr("display",s=>{if(!st.L.labels)return"none";const cau=["ilp","may","seo","koh"].includes(s.id);if(cau&&(!st.L.caution||k<3))return"none";if(!cau&&!st.L.stops)return"none";return null;});
  fl.attr("x",i=>proj(P[i])[0]+6/k).attr("y",i=>proj(P[i])[1]-5/k).attr("font-size",11/k).attr("stroke-width",2.5/k).attr("display",st.L.food&&st.L.labels&&k>=2.5?null:"none");
  cl.attr("x",c=>proj([c[1],c[2]])[0]).attr("y",c=>proj([c[1],c[2]])[1]).attr("font-size",12/k).attr("stroke-width",3/k).attr("display",st.L.labels?null:"none");
+ mk.attr("transform",m=>{const p=proj(m.xy);return `translate(${p[0]},${p[1]}) scale(${1/k})`;});markVis();placeTimes();
  placeCar();
 }
 function applyLayers(){gRoute.attr("display",st.L.route?null:"none");gZone.attr("display",st.L.zones?null:"none");gSt.attr("display",st.L.stations?null:"none");
  sv.attr("display",st.L.stations&&st.L.vals?null:"none");gS1.attr("display",st.L.stops?null:"none");gS2.attr("display",st.L.caution?null:"none");
- gFood.attr("display",st.L.food?null:"none");gCar.attr("display",st.L.car?null:"none");gGrat.attr("display",st.L.grat?null:"none");place();}
+ gFood.attr("display",st.L.food?null:"none");gCar.attr("display",st.L.car?null:"none");gGrat.attr("display",st.L.grat?null:"none");timeBoxes();place();}
 const zoom=d3.zoom().scaleExtent([1,40]).on("zoom",e=>{root.attr("transform",e.transform);k=e.transform.k;place();});
 svg.call(zoom);
 function zoomTo(a1,b1,dur){const a=proj(a1),b=proj(b1);const dx=Math.abs(b[0]-a[0]),dy=Math.abs(b[1]-a[1]);const s=Math.min(40,0.9/Math.max(dx/W(),dy/H(),1e-6));const cx=(a[0]+b[0])/2,cy=(a[1]+b[1])/2;svg.transition().duration(dur??700).call(zoom.transform,d3.zoomIdentity.translate(W()/2-s*cx,H()/2-s*cy).scale(s));}
@@ -398,14 +536,21 @@ $("bCar").addEventListener("click",e=>{follow=!follow;e.currentTarget.classList.
 
 /* ---------- tooltip ---------- */
 const tipEl=$("tip");
-function tip(e,h){tipEl.innerHTML=h;tipEl.style.display="block";const x=e.clientX+14,y=e.clientY+14;tipEl.style.left=Math.min(x,window.innerWidth-300)+"px";tipEl.style.top=Math.min(y,window.innerHeight-170)+"px";}
+let tipT=null;
+function tip(e,h){tipEl.innerHTML=h;tipEl.style.display="block";const w=tipEl.offsetWidth,hh=tipEl.offsetHeight,vw=window.innerWidth,vh=window.innerHeight;
+ let x=e.clientX+14,y=e.clientY+14;if(x+w>vw-6)x=e.clientX-w-14;if(x<6)x=Math.max(6,Math.min(vw-w-6,e.clientX-w/2));
+ if(y+hh>vh-6)y=e.clientY-hh-14;if(y<6)y=6;tipEl.style.left=x+"px";tipEl.style.top=y+"px";
+ if(lastPtr!=="mouse"){clearTimeout(tipT);tipT=setTimeout(hideTip,6000);}}
 function hideTip(){tipEl.style.display="none";}
+// on touch screens a tap shows the same tooltip a mouse hover would
+function touchTip(sel){const f=sel.on("mousemove");if(f)sel.on("click.tip",function(e,d){if(lastPtr!=="mouse")f.call(this,e,d);});return sel;}
 
 /* ---------- legend ---------- */
 function legend(){let h="";
  if(st.mode==="type")h=Object.entries(T).map(([k2,v])=>`<span><i class="sw" style="border-color:${colHex[k2]}"></i>${esc(v.label)}</span>`).join("");
  if(st.mode==="speed")h=`<span>Planning speed 35<i class="gr" style="background:linear-gradient(90deg,${[35,45,55,65,75].map(v=>spScale(v)).join(",")})"></i>75 km/h</span>`;
  if(st.mode==="day")h=travelDays.map(x=>`<span><i class="sw" style="border-color:${dayCol(x.d)}"></i>L${x.d} ${x.date.slice(5)}</span>`).join("");
+ if(st.mode==="date")h=dateKeys.map(k2=>`<span><i class="sw" style="border-color:${dateCol(k2)}"></i>${dateName(k2)}</span>`).join("");
  if(st.mode==="dark")h=`<span><i class="sw" style="border-color:#fab005"></i>Daylight when you pass</span><span><i class="sw" style="border-color:#364fc7"></i>Dark when you pass</span>`;
  if(st.mode==="fog")h=FOGN.map((n,i)=>`<span><i class="sw" style="border-color:${FOGC[i]}"></i>${n} fog risk ${["<10%","10–25%","25–45%",">45%"][i]}</span>`).join("");
  if(st.mode==="temp")h=`<span>Expected temperature 0<i class="gr" style="background:linear-gradient(90deg,${[0,8,16,24,32].map(v=>tScale(v)).join(",")})"></i>32 °C</span>`;
@@ -422,7 +567,7 @@ function drawStations(){sg.select("rect").attr("fill",(s,i)=>{const m=metricVal(
 function stationTip(i){const s=stations[i],w=wx&&wx[i];let h=`<b>${esc(s.name)}</b> weather station<br>`;
  if(w&&w.tmin!=null)h+=`Late-Dec avg: low ${w.tmin.toFixed(1)}°C · high ${w.tmax.toFixed(1)}°C<br>Coldest night seen: ${w.cold.toFixed(1)}°C<br>Fog-favourable nights: <b>${Math.round(w.fogn*100)}%</b> · rain days ${Math.round(w.rain*100)}%<br><span class="mini">${w.years} past Decembers, ERA5</span>`;
  else h+=`Indicative fog level: ${FOGN[s.fb]} (offline fallback)`;return h+"<br><i>Click for the hourly profile</i>";}
-function showStation(i){openTab("pStation");const s=stations[i],w=wx&&wx[i];const el=$("pStation");
+function showStation(i,scroll){openTab("pStation");if(scroll!==false&&isMob())setTimeout(()=>$("pStation").closest(".card").scrollIntoView({behavior:"smooth",block:"start"}),60);const s=stations[i],w=wx&&wx[i];const el=$("pStation");
  let h=`<div class="st-h"><h3>${esc(s.name)}</h3><div class="mini">${s.lat.toFixed(2)}°N, ${s.lon.toFixed(2)}°E · late-December climate (Dec 15–30)</div>`;
  if(w&&w.tmin!=null){h+=`<div class="kv"><span>Average night low</span><b>${w.tmin.toFixed(1)} °C</b><span>Average day high</span><b>${w.tmax.toFixed(1)} °C</b><span>Coldest night seen</span><b>${w.cold.toFixed(1)} °C</b><span>Fog-favourable nights</span><b>${Math.round(w.fogn*100)}%</b><span>Rain days</span><b>${Math.round(w.rain*100)}%</b><span>Years of data</span><b>${w.years}</b></div>`;}
  else h+=`<p>Climate data not loaded. Indicative fog level: <b>${FOGN[s.fb]}</b>.</p>`;
@@ -464,7 +609,7 @@ function fmtH(h){const hh=Math.floor(h),mm=Math.round((h-hh)*60);return `${hh%12
 
 /* ---------- trip profile chart ---------- */
 const prof=d3.select("#prof");let profX=null,profCur=null;
-function drawProfile(){prof.selectAll("*").remove();const w0=prof.node().clientWidth||900,h0=250,m={l:40,r:44,t:14,b:26};
+function drawProfile(){prof.selectAll("*").remove();const w0=prof.node().clientWidth||900,h0=prof.node().clientHeight||250,m={l:40,r:44,t:14,b:26},narrow=w0<640;
  const x=d3.scaleLinear().domain([0,CUM]).range([m.l,w0-m.r]);profX=x;
  const yT=d3.scaleLinear().domain([-2,34]).range([h0-m.b,m.t]),yF=d3.scaleLinear().domain([0,1]).range([h0-m.b,m.t]);
  const samp=d3.range(0,CUM,0.1).map(c=>{const q=posAt(c),si=nearestSt(q.xy);return{c,dark:isDark(q.abs,q.xy[0],q.xy[1]),f:fogP(si,q.abs),t:tempAt(si,q.abs),day:q.p.day,vis:visible(q.p)};});
@@ -475,9 +620,11 @@ function drawProfile(){prof.selectAll("*").remove();const w0=prof.node().clientW
  prof.append("path").datum(samp).attr("fill","#ff922b").attr("fill-opacity",.45).attr("d",d3.area().x(s=>x(s.c)).y0(yF(0)).y1(s=>yF(s.f)));
  if(samp.some(s=>s.t!=null))prof.append("path").datum(samp.filter(s=>s.t!=null)).attr("fill","none").attr("stroke","#d6336c").attr("stroke-width",2).attr("d",d3.line().x(s=>x(s.c)).y(s=>yT(s.t)));
  travelDays.forEach(dd=>{const mm=dayMeta[dd.d];prof.append("line").attr("x1",x(mm.c0)).attr("x2",x(mm.c0)).attr("y1",m.t).attr("y2",h0-m.b).attr("stroke","var(--border)");
-  prof.append("text").attr("x",x(mm.c0)+4).attr("y",m.t+10).attr("font-size",10.5).attr("fill","var(--muted)").text(`L${dd.d} ${dd.date.slice(5)}`);});
+  prof.append("text").attr("x",x(mm.c0)+4).attr("y",m.t+10).attr("font-size",10.5).attr("fill","var(--muted)").text(narrow?`L${dd.d}`:`L${dd.d} ${dd.date.slice(5)}`);});
+ marks.filter(q=>q.kind==="mid").forEach(q=>{prof.append("line").attr("x1",x(q.c)).attr("x2",x(q.c)).attr("y1",m.t+14).attr("y2",h0-m.b).attr("stroke","var(--ink)").attr("stroke-dasharray","3 3").attr("opacity",.6);
+  prof.append("text").attr("x",x(q.c)+3).attr("y",m.t+26).attr("font-size",10.5).attr("font-weight",700).attr("fill","var(--ink)").text(narrow?`▶${clk(q.t+0.01).dnum}`:`▶ ${clk(q.t+0.01).date}`);});
  const lastOut=travelDays.filter(z=>z.dir==="out").pop(),r=dayMeta[lastOut.d].c1;prof.append("text").attr("x",x(r)+4).attr("y",h0-m.b-6).attr("font-size",10.5).attr("fill","#e03131").text("⟵ Roing Dec 19–24 ⟶");
- prof.append("g").attr("class","ax").attr("transform",`translate(0,${h0-m.b})`).call(d3.axisBottom(x).ticks(14).tickFormat(v=>v+"h"));
+ prof.append("g").attr("class","ax").attr("transform",`translate(0,${h0-m.b})`).call(d3.axisBottom(x).ticks(narrow?6:14).tickFormat(v=>v+"h"));
  prof.append("g").attr("class","ax").attr("transform",`translate(${m.l},0)`).call(d3.axisLeft(yT).ticks(6).tickFormat(v=>v+"°"));
  prof.append("g").attr("class","ax").attr("transform",`translate(${w0-m.r},0)`).call(d3.axisRight(yF).ticks(5).tickFormat(d3.format(".0%")));
  prof.append("text").attr("x",m.l).attr("y",10).attr("font-size",10.5).attr("fill","#d6336c").text("— expected °C");
@@ -488,6 +635,7 @@ function drawProfile(){prof.selectAll("*").remove();const w0=prof.node().clientW
  ov.on("mousemove",e=>{const c=Math.max(0,Math.min(CUM,x.invert(d3.pointer(e)[0])));const q=posAt(c),si=nearestSt(q.xy),cc=clk(q.abs),f=fogP(si,q.abs),t=tempAt(si,q.abs);
    tip(e,`<b>Leg ${q.p.day} · ${cc.date}, ${cc.time}</b><br>near ${esc(nearestPlace(q.xy).name)}<br>Fog <span class="pill" style="background:${FOGC[fogCls(f)]}">${Math.round(f*100)}%</span> · ${t==null?"n/a":t.toFixed(0)+"°C"} · ${isDark(q.abs,q.xy[0],q.xy[1])?"dark":"daylight"}`);})
   .on("mouseleave",hideTip).on("click",e=>setClock(Math.max(0,Math.min(CUM,x.invert(d3.pointer(e)[0])))));
+ touchTip(ov);
  profCursor();}
 function profCursor(){if(profCur&&profX)profCur.attr("x1",profX(cNow)).attr("x2",profX(cNow));}
 
@@ -508,11 +656,11 @@ function analytics(){const rows=travelDays.map(x=>{const ps=pieces.filter(p=>p.d
  $("kDark").textContent=hm(tot("dark"));$("kFog").textContent=hm(tot("hi"));$("kCold").textContent=tmins.length?"~"+d3.min(tmins).toFixed(0)+" °C":"n/a";}
 
 /* ---------- station chart ---------- */
-function stationChart(){const g=d3.select("#stc");g.selectAll("*").remove();const w0=g.node().clientWidth||500,h0=300,m={l:36,r:36,t:12,b:70};
+function stationChart(){const g=d3.select("#stc");g.selectAll("*").remove();const w0=g.node().clientWidth||500,h0=g.node().clientHeight||300,m={l:36,r:36,t:12,b:70};
  const x=d3.scaleBand().domain(stations.map(s=>s.id)).range([m.l,w0-m.r]).padding(.2),y=d3.scaleLinear().domain([0,1]).range([h0-m.b,m.t]),yt=d3.scaleLinear().domain([-4,22]).range([h0-m.b,m.t]);
  const vals=stations.map((s,i)=>({s,i,f:wx&&wx[i]&&wx[i].fogn!=null?wx[i].fogn:FB[s.fb]*1.5,t:wx&&wx[i]?wx[i].tmin:null}));
  g.selectAll("rect").data(vals).join("rect").attr("x",d=>x(d.s.id)).attr("width",x.bandwidth()).attr("y",d=>y(d.f)).attr("height",d=>y(0)-y(d.f)).attr("fill",d=>FOGC[fogCls(d.f*0.6)]).style("cursor","pointer")
-  .on("mousemove",(e,d)=>tip(e,stationTip(d.i))).on("mouseleave",hideTip).on("click",(e,d)=>showStation(d.i));
+  .on("mousemove",(e,d)=>tip(e,stationTip(d.i))).on("mouseleave",hideTip).on("click",(e,d)=>showStation(d.i,true));
  if(wx){g.selectAll("circle").data(vals.filter(d=>d.t!=null)).join("circle").attr("cx",d=>x(d.s.id)+x.bandwidth()/2).attr("cy",d=>yt(d.t)).attr("r",4.5).attr("fill",d=>tScale(d.t)).attr("stroke","var(--ink)");
   g.append("path").datum(vals.filter(d=>d.t!=null)).attr("fill","none").attr("stroke","var(--muted)").attr("stroke-dasharray","3 3").attr("d",d3.line().x(d=>x(d.s.id)+x.bandwidth()/2).y(d=>yt(d.t)));
   g.append("g").attr("class","ax").attr("transform",`translate(${w0-m.r},0)`).call(d3.axisRight(yt).ticks(6).tickFormat(v=>v+"°"));}
@@ -521,7 +669,7 @@ function stationChart(){const g=d3.select("#stc");g.selectAll("*").remove();cons
  if(!wx)g.append("text").attr("x",m.l+6).attr("y",m.t+12).attr("font-size",11).attr("fill","var(--muted)").text("Offline fallback: indicative levels only");}
 
 /* ---------- refresh ---------- */
-function refresh(){rp.attr("stroke",pieceColor).attr("stroke-opacity",p=>visible(p)?1:(st.hide?0:0.1)).attr("pointer-events",p=>visible(p)?null:"none");legend();analytics();drawProfile();}
+function refresh(){timeBoxes();markVis();whenTable();rp.attr("stroke",pieceColor).attr("stroke-opacity",p=>visible(p)?1:(st.hide?0:0.1)).attr("pointer-events",p=>visible(p)?null:"none");legend();analytics();drawProfile();}
 function refreshAll(){refresh();drawStations();stationChart();readout();}
 
 /* day cards */
@@ -529,17 +677,30 @@ pDays.addEventListener("click",e=>{const el=e.target.closest(".day");if(!el)retu
  document.querySelectorAll(".day").forEach(q=>q.classList.toggle("sel",q===el));
  if(x.segs.length){st.days=new Set([d]);syncChips();refresh();const ps=pieces.filter(p=>p.day===d);const xs=ps.flatMap(p=>[p.a[0],p.b[0]]),ys=ps.flatMap(p=>[p.a[1],p.b[1]]);
   zoomTo([d3.min(xs)-.4,d3.min(ys)-.4],[d3.max(xs)+.4,d3.max(ys)+.4]);setClock(dayMeta[d].c0);}
- else{zoomTo([95.3,27.8],[96.3,28.45]);}});
+ else{zoomTo([95.3,27.8],[96.3,28.45]);}
+ if(isMob())$("map").scrollIntoView({behavior:"smooth",block:"center"});});
 
 /* init */
+[rp,zp,sMain,sCau,fd,sg,mk,tb].forEach(touchTip);
 place();applyLayers();computeWx();refreshAll();setClock(0);
-window.addEventListener("resize",()=>{drawProfile();stationChart();});
+// re-fit the map when the screen width changes (rotation, split view); ignore height-only changes from phone toolbars
+function fitMap(){proj.fitExtent([[16,16],[W()-16,H()-16]],{type:"Feature",geometry:{type:"MultiPoint",coordinates:[[76.6,16.6],[97.0,29.0]]}});
+ gBase.selectAll("path").attr("d",path);zp.attr("d",z=>path({type:"Polygon",coordinates:[z.ring]}));gGrat.selectAll("path").attr("d",path);timeBoxes();place();}
+let lastW=W(),lastH=H(),rzT=null;
+window.addEventListener("resize",()=>{clearTimeout(rzT);rzT=setTimeout(()=>{const w=W(),h=H();if(Math.abs(w-lastW)<2&&Math.abs(h-lastH)<40)return;lastW=w;lastH=h;fitMap();drawProfile();stationChart();},180);});
+// filters bottom sheet (phones)
+const ctl=$("ctl"),sheetBg=$("sheetBg");
+function sheet(open){ctl.classList.toggle("open",open);sheetBg.classList.toggle("on",open);$("bFilt").classList.toggle("on",open);}
+$("bFilt").addEventListener("click",()=>sheet(!ctl.classList.contains("open")));
+$("bSheetX").addEventListener("click",()=>sheet(false));sheetBg.addEventListener("click",()=>sheet(false));
+document.addEventListener("keydown",e=>{if(e.key==="Escape")sheet(false);});
+$("sub").addEventListener("click",e=>e.currentTarget.classList.toggle("open"));
 
 /* ---------- base map ---------- */
 fetch("https://cdn.jsdelivr.net/npm/world-atlas@2.0.2/countries-50m.json").then(r=>r.json()).then(t=>{
  const feats=topojson.feature(t,t.objects.countries).features;
  gBase.selectAll("path").data(feats).join("path").attr("d",path).attr("fill",f=>f.id==="356"?"var(--india)":"var(--land)").attr("stroke","var(--border)").attr("stroke-width",.8).attr("vector-effect","non-scaling-stroke");
- status.textContent="Scroll to zoom · drag to pan · hover anything";
+ status.textContent=touchUI?"Pinch to zoom · drag to pan · tap anything":"Scroll to zoom · drag to pan · hover anything";
 }).catch(()=>{status.textContent="Base map unavailable offline; route and layers still drawn to scale.";});
 
 /* ---------- weather downloads ---------- */
